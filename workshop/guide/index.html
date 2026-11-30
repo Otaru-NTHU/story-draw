@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 輔助創作工作坊 備課教學</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{ --ink:#2E2547; --primary:#4B3F72; --accent:#E8748C; --gold:#F4A825; --bg:#FBFAF8; --card:#FFFFFF; --line:#E6E1EC; --muted:#6F6885; --ok:#2F8F6B; --bad:#C8433E;
+  --display:"Noto Serif TC",serif; --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.8;font-size:16px}
+header{padding:28px 20px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+header .kicker{font-size:13px;letter-spacing:.12em;color:var(--muted)}
+header h1{font-family:var(--display);font-size:30px;margin:6px 0 4px}
+header .sub{color:var(--muted);font-size:15px}
+.wrap{display:grid;grid-template-columns:260px 1fr;gap:0;max-width:1180px;margin:0 auto}
+nav.side{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:18px 14px;border-right:1px solid var(--line);font-size:13px}
+nav.side a{display:block;color:var(--primary);text-decoration:none;padding:4px 6px;border-radius:6px}
+nav.side a.l2{padding-left:18px;color:var(--muted)}
+nav.side a:hover{background:#efe9f6}
+main{padding:24px 36px 80px;max-width:860px}
+h2{font-family:var(--display);font-size:26px;margin:48px 0 10px;padding-top:10px;border-top:3px solid var(--primary);color:var(--primary)}
+h3{font-size:19px;margin:30px 0 8px;color:var(--ink)}
+h4{font-size:16px;margin:20px 0 6px;color:var(--primary)}
+p{margin:8px 0}
+ol,ul{padding-left:24px}
+li{margin:6px 0}
+figure{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6}
+.box{border-radius:12px;padding:14px 18px;margin:14px 0;border:1px solid var(--line);background:var(--card)}
+.box.say{border-left:5px solid var(--accent);background:#fff6f8}
+.box.say::before{content:"講給學生的話";display:block;font-size:12px;letter-spacing:.1em;color:var(--accent);font-weight:700;margin-bottom:4px}
+.box.prep{border-left:5px solid var(--ok);background:#f2faf6}
+.box.prep::before{content:"備課檢查";display:block;font-size:12px;letter-spacing:.1em;color:var(--ok);font-weight:700;margin-bottom:4px}
+.box.warn{border-left:5px solid var(--gold);background:#fff9ec}
+.box.warn::before{content:"注意";display:block;font-size:12px;letter-spacing:.1em;color:#b07a0a;font-weight:700;margin-bottom:4px}
+.box.why{border-left:5px solid var(--primary);background:#f4f1fa}
+.box.why::before{content:"為什麼要教這個";display:block;font-size:12px;letter-spacing:.1em;color:var(--primary);font-weight:700;margin-bottom:4px}
+pre.prompt{white-space:pre-wrap;font:14px/1.7 var(--body);background:#f6f3fb;border:1px dashed #c9bfe0;border-radius:10px;padding:12px 14px;margin:10px 0}
+pre.prompt::before{content:"Prompt　";color:var(--muted);font-size:12px;letter-spacing:.1em}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-right:4px}
+.pill.free{border-color:var(--ok);color:var(--ok)}
+.pill.paid{border-color:var(--muted)}
+.time{float:right;font-size:13px;color:var(--accent);font-weight:700}
+a{color:var(--primary)}
+.toc2{columns:2;font-size:14px}
+@media (max-width:860px){ .wrap{grid-template-columns:1fr} nav.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)} main{padding:16px} .toc2{columns:1} }
+@media print{ nav.side{display:none} .wrap{display:block} main{max-width:none;padding:0} h2{break-before:page} figure{break-inside:avoid} .box{break-inside:avoid} body{font-size:13px} header{border:0} }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">動漫文化賞析 ・ 備課教學 ・ 2026-12-01</div>
+  <h1>AI 輔助創作工作坊：從零開始的備課教學</h1>
+  <div class="sub">把你當初學者教。讀完這一份，你就能在三小時內教完九種手段、現場做出一支 30 秒 PV，並說明期末規則。額度核對日 2026-11-30。</div>
+</header>
+<div class="wrap">
+<nav class="side">
+  <a href="#s0">0 怎麼用這份文件（2 小時備課路線）</a>
+  <a href="#s1">1 課程設計：目標、流程、時間</a>
+  <a href="#s2">2 核心原則：AI 做草稿，你做決定</a>
+  <a href="#s3">3 示範素材：角色設定表</a>
+  <a href="#s4">4 手段 ①：劇本與對白</a>
+  <a href="#s5">5 手段 ②：角色圖、主視覺、分鏡</a>
+  <a href="#s6">6 手段 ③：讓圖動起來</a>
+  <a href="#s7">7 手段 ④：配音</a>
+  <a href="#s8">8 手段 ⑤：音樂與音效</a>
+  <a href="#s9">9 手段 ⑥：剪輯合成</a>
+  <a href="#s10">10 手段 ⑦：Vtuber</a>
+  <a href="#s11">11 手段 ⑧：漫畫與靜態作品</a>
+  <a href="#s12">12 手段 ⑨：3D、遊戲、互動、網頁</a>
+  <a href="#s13">13 現場示範：30 秒 PV 完整走一遍</a>
+  <a href="#s14">14 規矩、期末、時程</a>
+  <a href="#s15">15 上課前一晚與當天的檢查清單</a>
+  <a href="#s16">16 常見問題與救援方案</a>
+  <a href="#s17">17 額度與費用總表</a>
+</nav>
+<main>
+
+<!-- ================= 0 ================= -->
+<h2 id="s0">0 怎麼用這份文件（2 小時備課路線）</h2>
+<p>這份文件是給你自己讀的，不是給學生的。學生看的是 <a href="../handout.html">工具手冊</a>（手機頁），投影用的是 <a href="../">工作坊投影片</a>，小抄在 <a href="../notes.html">notes.html</a>。三者內容一致，這份是最完整的版本。</p>
+<div class="box prep">
+<b>建議的 2 小時路線</b>
+<ol>
+<li><b>0–20 分</b>：讀第 1、2、3 節。知道今天要教什麼、為什麼、用哪個角色示範。</li>
+<li><b>20–70 分</b>：讀第 4–12 節，每節 5 分鐘。每一節都有「步驟」和「講給學生的話」，上課時照著講就好。</li>
+<li><b>70–95 分</b>：讀第 13 節，並且<b>自己做一遍</b>：打開 Gemini，用第 3 節的角色設定表生一張圖、再用「影片」模式生一支 8 秒。你的 Gemini 帳號裡已經有我今晚做好的示範（對話名「怪物高中生角色設定圖」「動畫生成：荒島懸崖少年」），直接開來看也可以。</li>
+<li><b>95–110 分</b>：讀第 14、15 節，確認日期與檢查清單；裝好 VOICEVOX 和 CapCut。</li>
+<li><b>110–120 分</b>：打開投影片翻一遍，對照小抄。</li>
+</ol>
+</div>
+<p>每一節的結構都一樣：<b>這是什麼 → 要花多少錢 → 怎麼開始（含截圖）→ 一步一步做 → Prompt → 示範成品 → 講給學生的話 → 常見問題</b>。你可以只讀「步驟」和「講給學生的話」，其餘是背景。</p>
+
+<!-- ================= 1 ================= -->
+<h2 id="s1">1 課程設計：目標、流程、時間</h2>
+<h3>1.1 這堂課的目標</h3>
+<p>學生離開教室時要帶走三樣東西：</p>
+<ol>
+<li>一張<b>手段地圖</b>：知道「我想做 X，該用哪個免費工具，付費能升級什麼」。</li>
+<li>一個<b>可重複的流程</b>：決定 → 生成 → 挑剔 → 再生成 → 組裝。今天用 30 秒 PV 示範，但任何形式都是這個流程。</li>
+<li>一個<b>起點</b>：角色設定表寫好、主視覺生出一張。下週 12/8 帶來。</li>
+</ol>
+<p>不是目標的事：不教任何工具的進階功能；不要求用故事抽籤的元素（可以當起點，不強制）；不在課堂上做完作品。</p>
+
+<h3>1.2 三小時流程</h3>
+<table>
+<tr><th>時間</th><th>段落</th><th>投影片</th><th>你做什麼</th></tr>
+<tr><td>0:00–0:10</td><td>開場、原則</td><td>1–4</td><td>講「AI 做草稿、你做決定」，請學生掃 QR 開工具手冊</td></tr>
+<tr><td>0:10–0:50</td><td>手段地圖（九類）</td><td>5–14</td><td>每類 4 分鐘：免費首選、付費升級、三個訣竅、一個 prompt。<b>不示範</b>，只講</td></tr>
+<tr><td>0:50–1:00</td><td>休息</td><td>—</td><td>請學生先寫自己的角色設定表</td></tr>
+<tr><td>1:00–2:00</td><td>現場做一支 30 秒 PV</td><td>15</td><td>第 13 節的六步，每步 8–10 分鐘，學生同步在手機做自己的</td></tr>
+<tr><td>2:00–2:20</td><td>規矩、期末、時程</td><td>16–18</td><td>第 14 節</td></tr>
+<tr><td>2:20–2:50</td><td>學生開工，你巡</td><td>19</td><td>目標：角色設定表＋一張主視覺</td></tr>
+<tr><td>2:50–3:00</td><td>收尾</td><td>19</td><td>預告 12/8</td></tr>
+</table>
+<div class="box warn">手段地圖那 40 分鐘最容易超時。每類只講投影片上那三個訣竅，詳細操作留給學生回家看手冊。你的工作是讓他們知道「有這個東西、免費、夠用」。</div>
+
+<!-- ================= 2 ================= -->
+<h2 id="s2">2 核心原則：AI 做草稿，你做決定</h2>
+<div class="box why">所有生成工具的第一版都「平均」：它給的是訓練資料裡最常見的樣子。沒有挑剔就交出去，作品會長得跟所有人一樣。故事抽籤那天分數 70 幾分的大綱幾乎都是 AI 第一版；85 分以上的都看得出改過。這個原則是整堂課的骨架，每一個工具都要示範「第一版 → 挑剔 → 第二版」。</div>
+<h3>2.1 五步流程</h3>
+<ol>
+<li><b>決定</b>：做什麼、給誰看、多長、什麼形式。寫成一句話。</li>
+<li><b>生成</b>：把「角色設定表」＋「這一步要的東西」丟給工具。</li>
+<li><b>挑剔</b>：看三件事——哪裡無聊、哪裡像別人、哪裡不是我。寫成具體指令。</li>
+<li><b>再生成</b>：帶著具體指令再要一次；通常第二版就能用，第三版是極限。</li>
+<li><b>組裝</b>：所有素材放進剪輯／排版工具，加字卡、節奏。</li>
+</ol>
+<h3>2.2 角色設定表是一切的起點</h3>
+<p>所有工具（劇本、生圖、配音、Vtuber）都要同一個角色。先寫一張表，之後每次都貼同一段，角色才會一致。表的欄位：名字、年齡、外觀（髮、眼、衣、配件）、缺什麼（性格的洞）、口頭禪、畫風描述（一句）。第 3 節有完整範例。</p>
+<div class="box say">「AI 不是幫你做作品，是幫你省掉第一版。第一版誰都做得出來，差別在你敢不敢說『這不是我要的』然後講得出為什麼。今天每一個工具我都會做壞一次給你們看。」</div>
+
+<!-- ================= 3 ================= -->
+<h2 id="s3">3 示範素材：角色設定表</h2>
+<p>示範用畫廊票數最高的《給不存在的人類.exe》（閃身步）：AI 崛起的末日，一名想交到人類朋友的內向怪物高中生，躲進卡加布列島，帶著賢者之石與老相機，拍下人類生活過的痕跡。以下是我寫的角色設定表，今晚所有示範圖都是用它生的。你可以直接用，也可以現場換成學生的。</p>
+<div class="box">
+<b>角色設定表（示範）</b>
+<ul>
+<li><b>名字</b>：先不取（請學生現場用 AI 取三個候選，這本身就是教學）</li>
+<li><b>年齡／身分</b>：16 歲，「怪物」高中生，內向</li>
+<li><b>外觀</b>：黑髮微亂；一對小小的深藍色角；眼神膽怯；深灰色學生制服；脖子上掛老式底片相機；胸口口袋插一張泛黃的照片</li>
+<li><b>缺什麼</b>：沒有人類朋友；不確定自己是不是「怪物」</li>
+<li><b>口頭禪</b>：「今天也沒有人。」</li>
+<li><b>畫風描述</b>：日本電視動畫風格，賽璐珞上色，乾淨線條；整體冷灰藍，一點暖橘</li>
+<li><b>麥高芬</b>：能把記憶具象化的賢者之石（第一集只給名字）</li>
+</ul>
+</div>
+<figure><img src="img/ex_charsheet.jpg" alt="三視圖"><figcaption>用上面的設定表在 Gemini 生的三視圖（正面、側面、背面）。注意：之後每張圖都要附這張當參考，角色才會一致。</figcaption></figure>
+<div class="box say">「設定表寫得越具體，AI 越不會亂來。『一個高中生』會生出一萬種人；『黑髮微亂、小小的深藍色角、掛著老相機』只會生出一種。」</div>
+
+<!-- ================= 4 ================= -->
+<h2 id="s4">4 手段 ①：劇本與對白 <span class="time">投影片 6</span></h2>
+<p><span class="pill free">免費</span>Gemini／ChatGPT／Claude 免費版　<span class="pill paid">付費</span>各家 Pro（你有 ChatGPT 與 Gemini 的付費帳號）</p>
+<div class="box why">學生在故事抽籤已經做過一次，這節不教「怎麼叫 AI 寫」，教「怎麼叫 AI 改」。三個訣竅：先給設定表、一次要三版、改稿指令要具體。</div>
+<h3>4.1 步驟</h3>
+<ol>
+<li>打開 <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a>（或 ChatGPT、Claude，免費版都夠）。</li>
+<li>先貼角色設定表，再貼下面的 prompt。</li>
+<li>拿到三個版本後，<b>不要選最好的</b>，先指出每一版最弱的地方，叫它用「A 的開頭＋C 的結尾」重寫。這就是挑剔。</li>
+<li>把定稿存成純文字檔（記事本就好），之後配音、分鏡都要用。</li>
+</ol>
+<pre class="prompt">你是動畫編劇。角色設定表如下：【貼上】。
+請用三幕劇寫第一集 24 分鐘的分場大綱，每場 1–2 句，標出第一幕結尾的「不可回頭」和最後 30 秒。
+給我三個版本：A 正統、B 反轉開場、C 喜劇。繁體中文。</pre>
+<p>第二輪（挑剔）示範：</p>
+<pre class="prompt">B 版第二幕太平，從「發現照片裡有人影」到「天空裂開」之間沒有任何事。加一個讓主角失去東西的事件，而且要和相機有關。只重寫第二幕。</pre>
+<div class="box say">「AI 給你三個版本不是要你選，是要你比較。比較完你會發現自己其實知道想要什麼——那個『知道』才是你的作品。」</div>
+<h3>4.2 常見問題</h3>
+<ul>
+<li><b>學生問：用哪一家比較好？</b> 都一樣。差別在付費版記得住更長的對話，免費版超過二十輪會忘記設定表，重貼一次就好。</li>
+<li><b>它一直寫得很像套路？</b> 加一句「不要用任何你覺得安全的選擇」，或給它一個限制（「主角不能說話」「全劇只有一個場景」）。限制是最好的創意工具。</li>
+</ul>
+
+<!-- ================= 5 ================= -->
+<h2 id="s5">5 手段 ②：角色圖、主視覺、分鏡 <span class="time">投影片 7</span></h2>
+<p><span class="pill free">免費</span>Gemini 生圖（Nano Banana 2，免費約 20 張／天；Nano Banana Pro 免費 2–3 張／天）、Microsoft Designer　<span class="pill paid">付費</span>Gemini Pro（你有：100 張／天）、Midjourney、NovelAI</p>
+<div class="box why">圖是所有形式的共通需求：影片要分鏡與主視覺，漫畫要角色，Vtuber 要人設圖，遊戲要概念圖。一致性是學生最常失敗的地方，所以這節的核心只有一句：<b>每次都貼同一段角色描述，並附上一張參考圖</b>。</div>
+<h3>5.1 怎麼開始</h3>
+<ol>
+<li>打開 <a href="https://gemini.google.com/app" target="_blank" rel="noopener">gemini.google.com/app</a>，登入 Google 帳號。</li>
+<li>直接在輸入框打「請畫一張……」，Gemini 會自動用生圖模型；不需要切模式。要用參考圖時，按輸入框左邊的「＋」上傳圖片，再打字。</li>
+<li>生好的圖右上角有「下載」圖示，存成 PNG。</li>
+</ol>
+<figure><img src="img/gemini_prompt.jpg" alt="Gemini 輸入 prompt"><figcaption>Gemini 的輸入框。把完整 prompt 貼進去，按 Enter。左邊「＋」可以附參考圖。</figcaption></figure>
+<figure><img src="img/gemini_result_sheet.jpg" alt="Gemini 生成結果"><figcaption>生成結果。圖右上角三個圖示：分享、複製、下載。左側對話清單會自動幫這段對話取名。</figcaption></figure>
+<h3>5.2 步驟：三視圖 → 主視覺 → 分鏡</h3>
+<ol>
+<li><b>三視圖</b>：用下面第一個 prompt。目的不是美，是給之後所有圖當參考。</li>
+<li><b>主視覺</b>：在同一段對話裡接著說「用上面這個角色……」，Gemini 會記得。若開新對話，就按「＋」把三視圖附上。</li>
+<li><b>分鏡</b>：要 8 格就直接要「2 列 × 4 格、黑白鉛筆草圖」。分鏡不用美，構圖清楚就好。</li>
+<li>每張圖生出來先問自己三件事：角色一致嗎？構圖是我要的嗎？有沒有多出來的東西？不是就講出來再生一次。</li>
+</ol>
+<pre class="prompt">（三視圖）請畫一張動畫角色設定圖（三視圖：正面、側面、背面），日本電視動畫風格，賽璐珞上色，乾淨線條，白色背景，無文字。
+角色：16 歲內向的「怪物」男高中生，有一對小小的深藍色角，黑髮微亂，眼神膽怯，穿深灰色學生制服，脖子上掛一台老式底片相機，胸口口袋插著一張泛黃的照片。整體色調：冷灰藍，一點暖橘。</pre>
+<pre class="prompt">（主視覺）用上面這個角色（同樣的髮型、角、制服、相機），畫一張動畫主視覺（key visual），16:9 橫幅，日本電視動畫海報風格，畫面中不要有任何文字。
+場景：一座與世隔絕的荒島，廢墟中長滿藤蔓，天空有一道細細的裂縫透出光。他站在畫面左側三分之一，舉起相機對著遠方，背影與側臉，黃昏逆光。整體色調：冷灰藍底、裂縫處一道暖橘光。</pre>
+<figure><img src="img/ex_keyvisual.jpg" alt="主視覺"><figcaption>主視覺成品。角、髮型、制服、相機都和三視圖一致——這是「同一段對話＋同一段描述」的效果。</figcaption></figure>
+<pre class="prompt">（分鏡）用同一個角色，畫一張 30 秒預告片的分鏡草圖：2 列 × 4 格、共 8 格，黑白鉛筆草圖風格，構圖明確，每格下方留一條空白橫線不要寫字。8 格內容依序：1 荒島全景與天空裂縫；2 他在廢墟裡翻找；3 相機特寫、手指按下快門；4 照片從相機裡吐出來；5 他把照片貼在牆上，牆上已有很多照片；6 其中一張照片裡有個模糊的人影；7 他回頭，眼睛睜大；8 天空的裂縫突然變大、白光。</pre>
+<figure><img src="img/ex_storyboard.jpg" alt="分鏡"><figcaption>8 格分鏡。每一格之後都可以單獨拿去生成大圖或影片。</figcaption></figure>
+<div class="box say">「看第二張和第一張，角是不是同一對？制服是不是同一套？這不是運氣，是因為我每次都貼同一段描述，而且在同一個對話裡。你們開新對話的時候，記得把第一張圖附上去。」</div>
+<h3>5.3 常見問題</h3>
+<ul>
+<li><b>額度用完？</b> 免費版 Nano Banana 2 約 20 張／天，用完換 Microsoft Designer（<a href="https://designer.microsoft.com" target="_blank" rel="noopener">designer.microsoft.com</a>，用 Microsoft 帳號登入，每天有加速次數）。叫學生先想清楚再生，不要用額度試手氣。</li>
+<li><b>畫面出現文字亂碼？</b> prompt 加「無文字」。要字卡之後在 CapCut 加。</li>
+<li><b>角色一直變？</b> 多半是描述太短。回去把設定表補到至少六個具體特徵。</li>
+<li><b>要日系「某某畫風」？</b> 不要寫作者或作品名（會被拒、也不原創），寫特徵：「賽璐珞上色」「粗線條」「水彩背景」「90 年代 OVA 質感」。</li>
+</ul>
+
+<!-- ================= 6 ================= -->
+<h2 id="s6">6 手段 ③：讓圖動起來 <span class="time">投影片 8</span></h2>
+<p><span class="pill free">免費</span>Kling、Hailuo、Luma、Pika 的免費額度輪流用（都有浮水印、不可商用）　<span class="pill paid">付費</span><b>Gemini Pro 內建 Veo（你有，每天約 3 支）</b>、Kling Standard（約 US$10／月）、Runway</p>
+<div class="box why">「圖動起來」是今天最有魔法感的一步，但免費額度最小、排隊最久。教學重點不是工具，是兩個觀念：<b>圖生影片比文生影片穩十倍</b>、<b>一個鏡頭只動一件事</b>。</div>
+<h3>6.1 示範用哪個</h3>
+<p>你有 Gemini Pro，<b>示範請用 Gemini 的「影片」模式</b>（左側選單「影片」），穩定、不用註冊新服務、一分鐘內出片。學生用免費的 Kling／Hailuo，流程一樣。Kling 若想買，Standard 約 US$10／月、660 點，一支 5 秒片約 20–60 點，夠用一個月；不買也可以，今天示範不靠它。</p>
+<figure><img src="img/gemini_video.jpg" alt="Gemini 影片模式"><figcaption>Gemini 左側「影片」。輸入框下方可選「橫向／直向」與格式，「＋」可上傳一張圖當起始畫面（圖生影片）。</figcaption></figure>
+<h3>6.2 步驟（Gemini 影片）</h3>
+<ol>
+<li>左側選單按「影片」。</li>
+<li>按「＋」上傳主視覺（圖生影片），或直接打字（文生影片）。</li>
+<li>Prompt 只描述<b>動作與鏡頭</b>，不要重新描述角色（圖已經有了）。</li>
+<li>等 1–2 分鐘。生成後可以直接播放、下載（右上角）。</li>
+<li>不滿意就改 prompt 裡的「動什麼」，一次只改一件事。</li>
+</ol>
+<pre class="prompt">（圖生影片）鏡頭緩慢推進，角色髮絲與衣角隨風微動，眼睛眨一次，背景光線緩慢變化。其餘保持不動。5 秒。</pre>
+<pre class="prompt">（文生影片，今晚實際用過）日本電視動畫風格，賽璐珞上色。一個黑髮、頭上有小小深藍色角、穿深灰色學生制服的少年，站在荒島廢墟的懸崖邊，背對鏡頭舉起老式底片相機。黃昏逆光，天空有一道裂縫透出暖橘色的光。鏡頭緩慢推進，他的髮絲與衣角隨風微動，海鳥飛過。無文字。</pre>
+<figure><img src="img/gemini_veo_result.jpg" alt="Veo 結果"><figcaption>今晚用上面第二個 prompt 生出的 10 秒 720p 影片（在你的 Gemini 帳號裡，對話名「動畫生成：荒島懸崖少年」，上課可以直接播）。注意角色和主視覺一致度不如圖生影片——這正好拿來講「為什麼要用圖生影片」。</figcaption></figure>
+<h3>6.3 步驟（Kling，學生用）</h3>
+<ol>
+<li>到 <a href="https://kling.ai" target="_blank" rel="noopener">kling.ai</a>，右上 Try Now，用 Google 登入。</li>
+<li>左側 Generate → Video → Image to Video。</li>
+<li>上傳主視覺，貼 prompt，長度選 5s，模式選 Standard（省點數）。</li>
+<li>等候（免費排隊可能 10–30 分鐘），下載時有浮水印。</li>
+</ol>
+<figure><img src="img/kling_app.jpg" alt="Kling 工作區"><figcaption>Kling 工作區（kling.ai/app）。左側 Generate 進入生成；未登入會跳出登入視窗，用 Google 登入即可。</figcaption></figure>
+<figure><img src="img/kling_login.jpg" alt="Kling 登入"><figcaption>Kling 登入畫面。</figcaption></figure>
+<div class="box warn">Kling 免費額度 2026 年起很不穩：官方說法是每月 66 點（約一支 5 秒片），有些帳號顯示每天 66 點。叫學生打開帳號看自己的數字，不要信網路文章。Luma 免費約每月 30 次、720p；Hailuo 每天有少量；Pika 少量。四個輪流用，一個月能做出 6–8 個鏡頭。</div>
+<div class="box say">「一個鏡頭只動一件事：頭髮飄、鏡頭推、眼睛眨。你要它『主角轉身走向廢墟然後蹲下撿起照片』，它會把人變成果凍。30 秒 PV 不是 30 秒的生成，是 6–8 個 3–5 秒的鏡頭。」</div>
+
+<!-- ================= 7 ================= -->
+<h2 id="s7">7 手段 ④：配音 <span class="time">投影片 9</span></h2>
+<p><span class="pill free">免費</span><b>VOICEVOX</b>（免費、離線、日系動畫聲線）　<span class="pill paid">付費</span>ElevenLabs（免費 1 萬字元／月、無商用權；付費起 US$6／月）</p>
+<div class="box why">VOICEVOX 是今天最划算的工具：完全免費、不用帳號、離線、聲音就是「動畫的聲音」。中文劇本翻成日文丟進去，一秒變番。學生會很興奮。</div>
+<h3>7.1 安裝</h3>
+<ol>
+<li>到 <a href="https://voicevox.hiroshiba.jp" target="_blank" rel="noopener">voicevox.hiroshiba.jp</a>，按綠色「ダウンロード」（目前版本 0.26.3），Windows／macOS／Linux 都有。</li>
+<li>Mac 選「macOS」版，CPU 版即可（不需要 GPU）。安裝檔約 1GB，<b>上課前一晚先裝好</b>。</li>
+<li>第一次開啟會跳出使用條款與各角色的利用規約，按同意。</li>
+</ol>
+<figure><img src="img/voicevox_home.jpg" alt="VOICEVOX 官網"><figcaption>VOICEVOX 官網。特徵：商用非商用皆免費（依各角色規約）、可細調語調、Windows／Mac／Linux。</figcaption></figure>
+<h3>7.2 步驟</h3>
+<ol>
+<li>開啟 VOICEVOX，畫面中間是一行一行的文字軌。點角色頭像可以換聲線：<b>ずんだもん</b>（孩子氣高音，最有名）、<b>四国めたん</b>（清晰有芯）、<b>青山龍星</b>（低沉男聲）、<b>玄野武宏</b>（爽朗青年）——示範的怪物高中生用玄野武宏或白上虎太郎（變聲期少年）。</li>
+<li>把日文貼進文字軌，按左邊的播放▶試聽。</li>
+<li>右側滑桿：話速（語速）、音高、抑揚、音量。預告片旁白把話速調到 0.9、抑揚調高一點會比較有戲。</li>
+<li>滿意後：上方選單「ファイル → 音声書き出し」（匯出音訊），存成 WAV。</li>
+<li>每個聲線有自己的利用規約（官網每個角色旁有「利用規約」連結），學生在創作卡要寫「VOICEVOX：ずんだもん」。</li>
+</ol>
+<p>中文怎麼變日文？先請 AI 翻：</p>
+<pre class="prompt">把下面這段主旨翻成自然的日文旁白，適合動畫預告片，一句 10 字以內、共 3 句，附假名：
+「在沒有人類的島上，我每天拍下他們曾經活過的證據。直到照片裡，出現了一個人。」</pre>
+<p>中文配音的選項：ElevenLabs 多語模型（免費 1 萬字元／月，約 10 分鐘）；或 Edge 瀏覽器「大聲朗讀」用螢幕錄音錄下來（完全免費，品質普通）。</p>
+<div class="box say">「VOICEVOX 的聲音你們一定聽過——YouTube 上一堆『ずんだもん解說』影片就是它。免費、離線、不用註冊。你的角色講日文的那一刻，整個作品的質感會跳一級。」</div>
+
+<!-- ================= 8 ================= -->
+<h2 id="s8">8 手段 ⑤：音樂與音效 <span class="time">投影片 10</span></h2>
+<p><span class="pill free">免費</span><b>OpenTracks（舊名 DOVA-SYNDROME）</b>、<b>効果音ラボ</b>、YouTube 音樂庫　<span class="pill free">免費但不能下載</span>Suno（50 點／天，只能分享連結）　<span class="pill paid">付費</span>Suno Pro（約 US$10／月，可下載、商用）、Udio</p>
+<div class="box why">影片的氣氛八成靠聲音。日本的免費 BGM 與音效庫品質高、授權清楚、搜尋詞直接就是動畫的情緒詞，比 AI 生音樂更快更穩。Suno 很好玩，但 2026 年 9 月起免費版不能下載，拿來做影片會卡住——這點一定要講。</div>
+<h3>8.1 OpenTracks（舊 DOVA-SYNDROME）</h3>
+<div class="box warn">DOVA-SYNDROME 在 2026 年 9 月 15 日改名為 <b>OpenTracks</b>，網址 <a href="https://opentracks.com" target="_blank" rel="noopener">opentracks.com</a>。舊網址會轉過去。投影片上我已經改成兩個名字並列。</div>
+<figure><img src="img/opentracks_home.jpg" alt="OpenTracks"><figcaption>OpenTracks：19,416 首 BGM、1,283 個音效，個人商用皆免費（依授權條款），右下有搜尋。</figcaption></figure>
+<ol>
+<li>上方「BGM・ジングル」→ 右側搜尋框打情緒詞：<b>切ない</b>（惆悵）、<b>疾走感</b>（奔跑感）、<b>日常</b>、<b>ホラー</b>、<b>ピアノ</b>、<b>エモい</b>。</li>
+<li>點進曲子，有播放器試聽、「ダウンロード」按鈕。下載前看一眼曲子頁面的授權說明（絕大多數可免費用在影片，部分要求標示作者）。</li>
+<li>記下曲名與作者，創作卡要寫。</li>
+</ol>
+<h3>8.2 効果音ラボ</h3>
+<figure><img src="img/sfxlab.jpg" alt="効果音ラボ"><figcaption>効果音ラボ（soundeffect-lab.info）：分類清楚，每個音效旁直接「DL」。免費、商用可、不需標示。</figcaption></figure>
+<ol>
+<li><a href="https://soundeffect-lab.info" target="_blank" rel="noopener">soundeffect-lab.info</a>，上方分類：戰鬥、演出・アニメ、聲音、生活、機械、環境音、按鈕／系統音、自然／動物。</li>
+<li>PV 常用：環境音「風」「波」、演出「キラーン」「ドーン」、生活「カメラのシャッター」（相機快門——示範正好用）。</li>
+<li>按「DL」就下載，MP3。</li>
+</ol>
+<h3>8.3 Suno（當玩具，不當素材）</h3>
+<figure><img src="img/suno_pricing.jpg" alt="Suno 方案"><figcaption>Suno 方案頁（2026-11-30）：Free 每天 50 點、無下載、無商用；Pro 約 US$10／月（促銷更低）可下載 20 首／月。</figcaption></figure>
+<ol>
+<li><a href="https://suno.com" target="_blank" rel="noopener">suno.com</a> 用 Google 登入 → Create。</li>
+<li>Custom 模式：Style 打風格、Lyrics 打歌詞（可以叫 AI 寫日文歌詞）。</li>
+<li>免費版生出來只能在 Suno 上播或分享連結；要放進影片必須付費下載，或改用 OpenTracks。</li>
+</ol>
+<pre class="prompt">（Suno Style）J-pop anime opening, female vocal, upbeat, 150 BPM, bright synth and electric guitar, nostalgic chorus, Japanese lyrics about running toward the sky</pre>
+<div class="box say">「音效比音樂更撐氣氛。一個風聲、一個快門聲、一個心跳，畫面立刻有了空間。先找音效，再找音樂。」</div>
+
+<!-- ================= 9 ================= -->
+<h2 id="s9">9 手段 ⑥：剪輯合成 <span class="time">投影片 11</span></h2>
+<p><span class="pill free">免費</span>CapCut（手機／電腦）、DaVinci Resolve　<span class="pill paid">付費</span>Premiere Pro</p>
+<div class="box why">所有素材最後都在這裡變成作品。CapCut 的理由：免費、手機和電腦都有、字卡與轉場最快、自動字幕。DaVinci 是專業級免費，但學習曲線陡，提一句就好。</div>
+<figure><img src="img/capcut_home.jpg" alt="CapCut"><figcaption>CapCut 網頁版（capcut.com）。電腦版下載較穩，示範建議用桌面版。</figcaption></figure>
+<h3>9.1 安裝與開始</h3>
+<ol>
+<li><a href="https://www.capcut.com" target="_blank" rel="noopener">capcut.com</a> → Download 桌面版（Mac／Windows），或手機 App。免費登入（Google 或 TikTok 帳號）。</li>
+<li>新建專案 → 設定比例 16:9（手機直拍作品才用 9:16）。</li>
+<li>把所有素材放進一個資料夾，檔名前加編號：<code>01_全景.png、02_翻找.mp4、03_旁白.wav、04_bgm.mp3</code>。匯入時整個資料夾拖進去。</li>
+</ol>
+<h3>9.2 步驟：30 秒 PV 的節奏公式</h3>
+<ol>
+<li><b>鋪軌</b>：把圖片／影片依順序拖到主軌。靜態圖每張 3 秒，影片鏡頭用它原本的 5 秒剪成 3–4 秒。</li>
+<li><b>字卡</b>：文字 → 新增文字，每張 2 秒，放在兩個鏡頭之間。公式：<b>字卡 2 秒 → 鏡頭 3 秒 → 字卡 2 秒 → 鏡頭 3 秒……→ 最後一張字卡是標題</b>。</li>
+<li><b>旁白</b>：VOICEVOX 的 WAV 拖到音軌 1，對齊第一張字卡。</li>
+<li><b>音效</b>：快門聲對齊相機那一格，風聲鋪整段（音量調到 -15dB 左右）。</li>
+<li><b>音樂</b>：BGM 拖到音軌 3，從頭鋪到尾，結尾加 1 秒淡出（點選片段 → 音訊 → 淡出）。</li>
+<li><b>靜態圖加一點動</b>：點圖片 → 動畫 → 選「放大」或「左移」（Ken Burns 效果），3 秒的圖就不會死板。</li>
+<li><b>輸出</b>：右上「匯出」，1080p、30fps、MP4。檔名用作品名。</li>
+</ol>
+<p>分鏡表可以先請 AI 排好秒數，照著拖：</p>
+<pre class="prompt">請把這段大綱做成 30 秒預告片分鏡：8 個鏡頭，每個標秒數、畫面描述（可直接拿去生圖）、字卡文字 10 字內。第 7 格是最強的一句，第 8 格是標題。</pre>
+<div class="box say">「做出來的東西就算只有 20 秒、就算有一個鏡頭很醜也沒關係。今天的重點是流程跑通：你知道素材從哪裡來、怎麼湊起來。回家再把醜的那格換掉。」</div>
+<h3>9.3 常見問題</h3>
+<ul>
+<li><b>CapCut 匯出有浮水印？</b> 免費版匯出基本上沒有浮水印；用到付費範本或 Pro 特效才會有。避開標「Pro」的素材。</li>
+<li><b>影片檔太大？</b> 匯出選 1080p 就好，不要 4K。</li>
+<li><b>學生只有手機？</b> CapCut 手機版功能幾乎一樣，流程相同。</li>
+</ul>
+
+<!-- ================= 10 ================= -->
+<h2 id="s10">10 手段 ⑦：Vtuber <span class="time">投影片 12</span></h2>
+<p><span class="pill free">免費</span>VRoid Studio（做 3D 模）＋ VSeeFace（3D 動）／VTube Studio（Live2D 動，免費有浮水印）＋ OBS（錄影）　<span class="pill paid">付費</span>Live2D 模型外包、Live2D Cubism Pro</p>
+<div class="box why">上週阿銘講過 Vtuber，這節只講「一台筆電怎麼開始」。期末可以交「配信存檔 3 分鐘」：介紹角色、演一段台詞。</div>
+<figure><img src="img/vroid_home.jpg" alt="VRoid Studio"><figcaption>VRoid Studio（vroid.com/studio）：免費、Windows／macOS／Steam 都有。</figcaption></figure>
+<h3>10.1 步驟（3D 路線，最快）</h3>
+<ol>
+<li><b>VRoid Studio</b>：<a href="https://vroid.com/studio" target="_blank" rel="noopener">下載</a>安裝 → 新規作成 → 選男／女底模 → 左側分頁依序調「顔／髪型／体型／衣装／アクセサリー」。髮型用預設再改顏色最快；角色設定表裡的「深藍色小角」可以在アクセサリー找角，或用髮飾代替。20 分鐘能做出一個。</li>
+<li>右上「撮影・エクスポート」→ 「VRMエクスポート」→ 存成 <code>.vrm</code>。</li>
+<li><b>VSeeFace</b>：<a href="https://www.vseeface.icu" target="_blank" rel="noopener">vseeface.icu</a>（Windows；Mac 用 <a href="https://vmagicmirror.booth.pm" target="_blank" rel="noopener">VMagicMirror</a> 或手機 App「VTuber Maker」）。開啟 → 載入 .vrm → 選 webcam → 按 Start。臉會跟著你動。</li>
+<li><b>OBS</b>：<a href="https://obsproject.com" target="_blank" rel="noopener">obsproject.com</a> 免費。來源 → 視窗擷取 → 選 VSeeFace 視窗 → 開始錄製。這就是「配信存檔」。</li>
+</ol>
+<h3>10.2 步驟（2D 路線）</h3>
+<ol>
+<li>用 Gemini 生一張正面立繪（PNG、白底）。</li>
+<li>VTube Studio（Steam 免費版，PC 有浮水印）或手機版匯入；免費版只能用內建模型做簡單綁定，要自己的 2D 模會動需要 Live2D 製作，這是付費或外包的部分——提一句就好。</li>
+</ol>
+<pre class="prompt">我要做一個 Vtuber 角色，設定如下：【主角設定】。請給我：3 個名字候選、一句自我介紹（15 字）、開播固定台詞、VRoid 外觀描述（髮型、髮色、服裝、配件、配色）。</pre>
+<div class="box say">「不用等到有 Live2D 模型才當 V。VRoid 二十分鐘做一個，VSeeFace 吃進去就會動，OBS 錄下來就是存檔。期末交這個也行。」</div>
+
+<!-- ================= 11 ================= -->
+<h2 id="s11">11 手段 ⑧：漫畫與靜態作品 <span class="time">投影片 13</span></h2>
+<p><span class="pill free">免費</span>MediBang Paint、ibisPaint（手機）、Canva 漫畫模板；AI 生底圖＋自己描線上色　<span class="pill paid">付費</span>Clip Studio Paint（有試用）</p>
+<div class="box why">很多學生想畫漫畫但怕畫不好。給兩條路：全 AI（創作卡誠實寫），或 AI 參考＋自己描線。後者在「原創性與個人聲音」會明顯高分。四格是最划算的形式。</div>
+<h3>11.1 步驟（AI 直出四格）</h3>
+<ol>
+<li>先請 AI 把故事濃縮成四格腳本（每格一句畫面＋一句對白，第四格反轉）。</li>
+<li>把腳本＋角色設定表一起丟 Gemini 生圖，指定「直式四格、黑白網點、對白用繁體中文」。</li>
+<li>看成品挑剔：對白有沒有錯字、角色有沒有重複出現、分格有沒有亂。</li>
+</ol>
+<pre class="prompt">用同一個角色，畫一張直式四格漫畫，日本四格漫畫風格，黑白網點，四格等高、由上到下，每格有一個對話框，對白用繁體中文：第 1 格 他舉起相機對著空無一人的廢墟，對白「今天也沒有人。」；第 2 格 相機吐出照片，照片裡卻有一個人影，對白「……欸？」；第 3 格 他回頭，身後什麼都沒有，對白「誰？」；第 4 格 他把照片收進口袋、小聲地笑，對白「明天再來拍你。」</pre>
+<figure><img src="img/ex_4koma.jpg" alt="四格漫畫"><figcaption>AI 直出的四格。注意第 1 格把主角畫了兩次（背影＋正面）——這是現成的「挑剔」教材：請學生指出來，然後叫 AI「第 1 格只畫一個人，從背後看」重生。</figcaption></figure>
+<h3>11.2 步驟（AI 參考＋自己畫）</h3>
+<ol>
+<li>用上面的方法生一張草稿當參考。</li>
+<li><a href="https://medibangpaint.com" target="_blank" rel="noopener">MediBang Paint</a>（Windows／Mac／iPad／手機，免費，內建漫畫分格與網點）或 <a href="https://ibispaint.com" target="_blank" rel="noopener">ibisPaint</a>（手機）：新增 A4 漫畫原稿 → 用「コマ割り」工具分四格 → 參考圖放底層降透明度 → 新圖層描線 → 上網點。</li>
+<li>靜態作品要繳交「可觀賞形式」：排成 PDF，或用 CapCut 做成翻頁影片（每頁 4 秒＋BGM）。</li>
+</ol>
+<div class="box say">「AI 畫的部分不扣分，但你描過的線會被看出來，而且會被加分。因為那是你的手。」</div>
+
+<!-- ================= 12 ================= -->
+<h2 id="s12">12 手段 ⑨：3D、遊戲、互動、網頁 <span class="time">投影片 14</span></h2>
+<p><span class="pill free">免費</span>Meshy／Tripo（文字→3D）、Blender、Godot、<b>Twine</b>（互動小說）、<b>Bitsy</b>（像素小遊戲）、Netlify Drop（網頁上線）　<span class="pill paid">付費</span>Unity Muse、Rosebud AI</p>
+<div class="box why">這一類給「想做互動但不會程式」的人兩條路：Twine（文字互動小說，一小時能做完）和 Bitsy（像素小遊戲）。3D 用 Meshy 生一個主角模型就夠了。做 demo，不做完整遊戲。</div>
+<h3>12.1 Twine（最推薦）</h3>
+<figure><img src="img/twine_new.jpg" alt="Twine 新故事"><figcaption>Twine 網頁版（twinery.org/2），不用安裝不用帳號。New → 取名 → 進入故事地圖，中間是第一個段落。</figcaption></figure>
+<figure><img src="img/twine_editor.jpg" alt="Twine 編輯"><figcaption>雙擊段落打開編輯。文字裡用 <code>[[去廢墟拍照]]</code> 這種雙中括號寫選項，Twine 會自動長出新段落（左下兩個新方塊）。這就是整個 Twine。</figcaption></figure>
+<ol>
+<li><a href="https://twinery.org/2" target="_blank" rel="noopener">twinery.org/2</a> → Skip → 「＋ New」→ 取名 → Create。</li>
+<li>雙擊中間的段落，打第一段文字，選項用 <code>[[選項文字]]</code>。存檔是自動的（存在瀏覽器裡；要換電腦請用 Library → Archive 匯出）。</li>
+<li>點新長出來的段落繼續寫。5 個段落、3 個選擇、2 個結局就是一個作品。</li>
+<li>上方「Build → Play」試玩；「Build → Publish to File」輸出一個 HTML 檔，這個檔就是作品，任何瀏覽器打開就能玩。</li>
+<li>要上線：到 <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">Netlify Drop</a>，把 HTML 檔拖進去，立刻有網址（要 Netlify 帳號，免費）。</li>
+</ol>
+<pre class="prompt">把我的故事改成 Twine 互動小說：5 個段落、3 個選擇點、2 個結局。每段 80 字內，用 Twine 的 [[連結]] 語法輸出。</pre>
+<h3>12.2 Meshy（文字→3D）</h3>
+<figure><img src="img/meshy_home.jpg" alt="Meshy"><figcaption>Meshy 首頁（有繁中介面）。免費方案每月 100 點，一個模型 20 點，約 3–5 個模型。</figcaption></figure>
+<ol>
+<li><a href="https://www.meshy.ai" target="_blank" rel="noopener">meshy.ai</a> → 免費註冊（Google）。</li>
+<li>左側 Text to 3D 或 Image to 3D（把三視圖丟進去效果最好）。</li>
+<li>生成約 1 分鐘，可以直接在網頁轉著看；下載 .glb 或 .fbx 可進 Blender／Unity。免費方案的模型授權是 CC BY 4.0（要標示 Meshy）。</li>
+</ol>
+<h3>12.3 Bitsy 與網頁</h3>
+<ul>
+<li><a href="https://bitsy.org" target="_blank" rel="noopener">Bitsy</a>：瀏覽器裡做像素小遊戲，畫房間、放角色、寫對話、匯出 HTML。兩小時能做一個「走進一個房間、和一個東西對話」的作品。</li>
+<li><b>網頁</b>：請 Gemini／Claude「幫我寫一頁 HTML，內容是……，要能在手機看」，存成 index.html，拖到 Netlify Drop。這是最便宜的「可觀賞形式」。</li>
+</ul>
+<div class="box say">「做 demo 不做遊戲：一個房間、一個選擇、一個結局。期末我要看的是你會不會把一個想法做成別人能玩的東西，不是你會不會寫程式。」</div>
+
+<!-- ================= 13 ================= -->
+<h2 id="s13">13 現場示範：30 秒 PV 完整走一遍 <span class="time">60 分鐘</span></h2>
+<div class="box prep">示範前請確認：Gemini 已登入（Pro）；VOICEVOX 已安裝並開過一次；CapCut 桌面版已安裝並登入；桌面建好資料夾「PV_demo」；手機與投影機都能看到工具手冊 QR。你的 Gemini 帳號裡已有今晚的示範對話，壞了可以直接拿來用。</div>
+<p>每一步 8–10 分鐘。學生在手機上同步做自己的（題目不限，第一集或全新都行）。等 AI 跑的時候就講下一步的觀念，不要乾等。</p>
+
+<h3>步驟 1：決定（5 分）</h3>
+<ol>
+<li>打開畫廊，點《給不存在的人類.exe》，念一句主旨。</li>
+<li>寫下 PV 的一句話：「在沒有人類的島上，一個怪物每天拍下人類活過的證據，直到照片裡出現了一個人。」</li>
+<li>投影角色設定表（第 3 節），請學生同時開始寫自己的。</li>
+</ol>
+
+<h3>步驟 2：Gemini 生三張圖（10 分）</h3>
+<ol>
+<li>三視圖（第 5 節第一個 prompt）→ 等 20 秒 → 下載到 PV_demo，命名 <code>00_角色.png</code>。</li>
+<li>主視覺（第二個 prompt）→ 下載，<code>01_主視覺.png</code>。指著兩張比對一致性。</li>
+<li>關鍵場景：「用同一個角色，畫他把一張照片貼到牆上，牆上已經有很多照片，廢墟室內，窗光，16:9，無文字」→ <code>02_貼照片.png</code>。</li>
+<li><b>故意做壞一次</b>：開一個新對話、不附圖、只打「一個少年站在懸崖上」，生出來的角色一定不一樣。講：「這就是為什麼要設定表＋參考圖。」</li>
+</ol>
+
+<h3>步驟 3：讓兩張動起來（10 分，AI 跑的時候講步驟 4）</h3>
+<ol>
+<li>Gemini 左側「影片」→「＋」上傳 01_主視覺.png → prompt「鏡頭緩慢推進，髮絲與衣角隨風微動，海鳥飛過，其餘不動」→ 送出。</li>
+<li>再開一次，上傳 02_貼照片.png → 「他的手把照片按到牆上，窗光微微變化，其餘不動」。</li>
+<li>兩支各 1–2 分鐘。等的時候請學生在手機開 Kling／Hailuo 註冊（免費）。</li>
+<li>生好後下載，<code>03_主視覺動.mp4</code>、<code>04_貼照片動.mp4</code>。</li>
+</ol>
+
+<h3>步驟 4：VOICEVOX 念主旨（8 分）</h3>
+<ol>
+<li>Gemini：「把這句翻成日文預告片旁白，3 句、各 10 字內、附假名：『在沒有人類的島上，我每天拍下他們活過的證據。直到照片裡，出現了一個人。』」</li>
+<li>開 VOICEVOX，選「玄野武宏」或「白上虎太郎」，貼日文，播放。</li>
+<li>話速 0.9、抑揚 1.2，再播一次，讓學生聽差別。</li>
+<li>ファイル → 音声書き出し → <code>05_旁白.wav</code>。</li>
+</ol>
+
+<h3>步驟 5：音樂與音效（7 分）</h3>
+<ol>
+<li>OpenTracks 搜「切ない ピアノ」，點第一首試聽 10 秒，下載 → <code>06_bgm.mp3</code>。記下曲名作者。</li>
+<li>効果音ラボ → 生活 → 「カメラのシャッター」DL → <code>07_快門.mp3</code>；環境音 → 「波」→ <code>08_海浪.mp3</code>。</li>
+<li>順便開 Suno 方案頁給他們看「免費不能下載」那一行。</li>
+</ol>
+
+<h3>步驟 6：CapCut 合成（15 分）</h3>
+<ol>
+<li>新專案 16:9，把 PV_demo 整個資料夾拖進媒體庫。</li>
+<li>主軌依序：字卡「沒有人的島」（2 秒）→ 03 主視覺動（4 秒）→ 字卡「我每天拍照」（2 秒）→ 04 貼照片動（4 秒）→ 02 貼照片靜圖加「放大」動畫（3 秒）→ 字卡「直到照片裡」（2 秒）→ 00 角色圖特寫加「左移」（3 秒）→ 字卡「出現了一個人。」（3 秒）→ 標題字卡「給不存在的人類.exe」（3 秒）。約 26 秒。</li>
+<li>音軌：05 旁白對齊第一張字卡；07 快門對齊 04 的開頭；08 海浪鋪整段音量 -18dB；06 BGM 鋪整段、結尾淡出。</li>
+<li>匯出 1080p。播給全班看。然後說：「哪一格最醜？」——請學生指出，當場示範換掉那一格（回 Gemini 重生）。</li>
+</ol>
+<div class="box say">「這支花了一小時，有一半時間在等 AI。回家做你們的，等的時候就去做下一步，三個工具同時開。做壞的格子不用刪，那是你學會挑剔的證據。」</div>
+
+<!-- ================= 14 ================= -->
+<h2 id="s14">14 規矩、期末、時程 <span class="time">投影片 16–18</span></h2>
+<h3>14.1 規矩（四條）</h3>
+<ol>
+<li>每個 AI 產物都標註：哪一步、哪個工具、你改了什麼。</li>
+<li>不用現成角色與 IP：原創角色、原創名字。（W6 講過「流派是承諾、經典是違約」，可以接回去。）</li>
+<li>素材出處寫清楚：BGM、音效、VOICEVOX 聲線各有條款。</li>
+<li>AI 做的部分不扣分，假裝是自己做的才扣分。</li>
+</ol>
+<h3>14.2 期末：作品＋創作卡</h3>
+<ul>
+<li><b>形式不拘</b>：動畫、PV、漫畫、插畫集、Vtuber 配信存檔、遊戲 demo、互動小說、網頁、音樂……<b>不是心得報告</b>，要有做出來的東西。</li>
+<li><b>可觀賞</b>：影片連結、網頁、PDF、錄影；可觀賞部分 ≤ 3 分鐘。</li>
+<li><b>創作卡</b>七欄：作品名／形式／一句話主旨；動機與課程連結；流程與分工（步驟、工具、AI 做了什麼、你做了什麼、改幾版）；時數；原創聲明；最想被看的 30 秒；（選）製作過程分享。</li>
+<li><b>評分</b>：完成度 25／創作意圖與課程連結 20／技術或工藝 20／原創性與個人聲音 20／說明透明度 15。分享另外加分。每個人收到分數與評語；精選整理到 Discord 與 otaru.pro。</li>
+</ul>
+<h3>14.3 時程（12/1 宣布的版本）</h3>
+<table>
+<tr><th>日期</th><th>事</th></tr>
+<tr><td>12/8</td><td>Zoy 遊戲美術演講；開場公布期末規則與繳交表單</td></tr>
+<tr><td>12/15</td><td>停課（老師研討會）</td></tr>
+<tr><td>12/22</td><td>期末考週：不上課。線上開放創作 Q&amp;A；現場只放片，想看什麼來點</td></tr>
+<tr><td>12/29</td><td>期末分享會（報名制，加分）：講你怎麼做的 5 分鐘。不能來的可上傳 3 分鐘影片或 500 字當分享</td></tr>
+<tr><td>1/5（一）23:59</td><td>正式繳交：作品＋創作卡（<b>日期待你確認</b>，我先寫這個）</td></tr>
+</table>
+<div class="box say">「期末考週不用來，專心考別科。作品考完再交。12/29 想講的人來講，加分；不想講的，交了就有分。」</div>
+
+<!-- ================= 15 ================= -->
+<h2 id="s15">15 上課前一晚與當天的檢查清單</h2>
+<div class="box prep">
+<b>前一晚</b>
+<ul>
+<li>□ 裝 VOICEVOX（約 1GB），開一次，同意條款，試播一句</li>
+<li>□ 裝 CapCut 桌面版，登入，新建一個空專案確認能匯出</li>
+<li>□ 桌面建資料夾 PV_demo</li>
+<li>□ Gemini 登入，確認左側有「影片」；打開「怪物高中生角色設定圖」對話確認圖都在</li>
+<li>□ 投影片開一次：<a href="../">workshop/</a>，按 F 全螢幕；小抄 <a href="../notes.html">notes.html</a> 同步翻頁</li>
+<li>□ 手機掃投影第 3 頁 QR，確認工具手冊打得開</li>
+<li>□ admin.html 按「發布畫廊」（示範要從畫廊挑作品）</li>
+</ul>
+<b>當天</b>
+<ul>
+<li>□ 投影機接好後：投影片視窗、Gemini、VOICEVOX、CapCut、OpenTracks 五個都先開著</li>
+<li>□ 教室網路測一次 Gemini 生圖速度</li>
+<li>□ 示範電腦聲音有接到喇叭（VOICEVOX 要聽得到）</li>
+</ul>
+</div>
+<h3>示範用 Mac 還是 Windows？</h3>
+<p>都行。<b>建議用你投影慣用的那台</b>。差別只有：VSeeFace 只有 Windows（Mac 用 VMagicMirror 或手機 App，今天不示範所以無所謂）；VOICEVOX 兩邊都有；CapCut 兩邊都有。</p>
+
+<!-- ================= 16 ================= -->
+<h2 id="s16">16 常見問題與救援方案</h2>
+<table>
+<tr><th>狀況</th><th>怎麼辦</th></tr>
+<tr><td>Gemini 生圖排隊或失敗</td><td>直接開今晚的對話「怪物高中生角色設定圖」用現成圖；或切 Microsoft Designer</td></tr>
+<tr><td>Veo 影片要等太久</td><td>先講步驟 4、5，回頭再看；或播「動畫生成：荒島懸崖少年」那支現成的</td></tr>
+<tr><td>VOICEVOX 打不開</td><td>Mac 第一次開要到「系統設定 → 隱私與安全性」允許；還是不行就用 Edge 瀏覽器「大聲朗讀」示範概念</td></tr>
+<tr><td>教室網路很慢</td><td>把示範圖和影片前一晚先下載到 PV_demo，CapCut 那段不需要網路</td></tr>
+<tr><td>學生說額度用完</td><td>四個影片工具輪流；圖用 Designer；音樂用 OpenTracks 不用 Suno</td></tr>
+<tr><td>學生問「可以全用 AI 嗎」</td><td>可以，創作卡誠實寫就好；但「原創性與個人聲音」那 20 分看的是你的決定與挑剔</td></tr>
+<tr><td>學生問「可以用現成角色嗎」</td><td>不行。想致敬就致敬風格，不要用名字和造型</td></tr>
+<tr><td>時間不夠</td><td>手段地圖砍成只講 ①②③⑤⑥（劇本、圖、動、音樂、剪輯），其他指手冊；示範砍掉步驟 3，用靜態圖加 CapCut 動畫代替</td></tr>
+</table>
+
+<!-- ================= 17 ================= -->
+<h2 id="s17">17 額度與費用總表（2026-11-30 核對）</h2>
+<table>
+<tr><th>工具</th><th>免費額度</th><th>付費</th><th>備註</th></tr>
+<tr><td>Gemini 生圖</td><td>Nano Banana 2 約 20 張／天；Nano Banana Pro 2–3 張／天</td><td>AI Pro US$19.99／月：100 張／天＋Veo 影片約 3 支／天</td><td>你有 Pro</td></tr>
+<tr><td>ChatGPT 生圖</td><td>每天只有幾張</td><td>Plus US$20／月</td><td>你有 Plus；示範用 Gemini 即可</td></tr>
+<tr><td>Microsoft Designer</td><td>每日加速次數，用完變慢不停</td><td>Microsoft 365</td><td>備援</td></tr>
+<tr><td>Kling</td><td>約 66 點（每月或每天依帳號），5 秒片 20–60 點，浮水印</td><td>Standard 約 US$10／月、660 點</td><td>要買就買這個</td></tr>
+<tr><td>Luma</td><td>約 30 次／月、720p、浮水印</td><td>US$10 起</td><td></td></tr>
+<tr><td>Hailuo／Pika</td><td>少量每日</td><td>—</td><td>輪流用</td></tr>
+<tr><td>VOICEVOX</td><td>完全免費、離線</td><td>—</td><td>各聲線有條款</td></tr>
+<tr><td>ElevenLabs</td><td>1 萬字元／月，無商用</td><td>Starter US$6／月</td><td></td></tr>
+<tr><td>OpenTracks（舊 DOVA）</td><td>全部免費下載</td><td>—</td><td>2026/9 改名</td></tr>
+<tr><td>効果音ラボ</td><td>全部免費</td><td>—</td><td></td></tr>
+<tr><td>Suno</td><td>50 點／天約 10 首，<b>不能下載</b></td><td>Pro 約 US$10／月可下載 20 首</td><td></td></tr>
+<tr><td>CapCut</td><td>免費，基本功能無浮水印</td><td>Pro 特效另計</td><td></td></tr>
+<tr><td>VRoid／VSeeFace／OBS</td><td>完全免費</td><td>—</td><td>VTube Studio 免費版有浮水印</td></tr>
+<tr><td>MediBang／ibisPaint</td><td>免費</td><td>廣告移除另計</td><td></td></tr>
+<tr><td>Meshy</td><td>100 點／月，一模型 20 點</td><td>US$20／月起</td><td>免費模型 CC BY</td></tr>
+<tr><td>Twine／Bitsy／Netlify Drop</td><td>完全免費</td><td>—</td><td></td></tr>
+</table>
+<p class="small" style="color:var(--muted)">額度每月都在變，上課當天再看一眼手冊頁有沒有和官網不符。</p>
+
+</main>
+</div>
+</body>
+</html>
