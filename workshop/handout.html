@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 輔助創作 工具手冊</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+  main{max-width:720px}
+  nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+  nav.toc a{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--primary);text-decoration:none}
+  .tool{margin:18px 0}
+  .tool h2{font-size:19px;margin:0 0 6px}
+  .fp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+  .fp div{padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:13px;line-height:1.55}
+  .fp .lab{font-size:11px;letter-spacing:.1em;margin-bottom:2px}
+  .fp .free .lab{color:var(--ok)} .fp .paid .lab{color:var(--muted)}
+  ul{padding-left:18px;margin:6px 0;font-size:14px;line-height:1.65}
+  .links{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+  .links a{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--primary);color:#fff;text-decoration:none}
+  .links a.alt{background:transparent;color:var(--primary);border:1.5px solid var(--primary)}
+  pre.prompt{white-space:pre-wrap;font:13px/1.55 var(--body);background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+  .copy{font-size:12px;padding:6px 12px}
+  .quota{font-size:12px;color:var(--muted)}
+  .card h3{margin-top:0}
+  @media (max-width:420px){ .fp{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">動漫文化賞析 ・ AI 輔助創作</div>
+  <h1>工具手冊</h1>
+</header>
+<main>
+  <p class="small">免費額度核對日：2026-11-30。額度每個月都在變，以各官網當天顯示為準。手冊會持續更新，網址不變。</p>
+  <nav class="toc">
+    <a href="#t1">① 劇本</a><a href="#t2">② 圖</a><a href="#t3">③ 動起來</a><a href="#t4">④ 配音</a><a href="#t5">⑤ 音樂</a><a href="#t6">⑥ 剪輯</a><a href="#t7">⑦ Vtuber</a><a href="#t8">⑧ 漫畫</a><a href="#t9">⑨ 3D／遊戲</a><a href="#flow">30 秒 PV 流程</a><a href="#rules">規矩</a><a href="#final">期末創作卡</a>
+  </nav>
+
+  <div class="card accent">
+    <p><b>一個原則：AI 做草稿，你做決定。</b>流程是 決定 → 生成 → 挑剔 → 再生成 → 組裝。每一步記下來，期末創作卡要寫。</p>
+    <p class="small">先寫好<b>角色設定表</b>（名字、年齡、外觀、缺什麼、口頭禪、畫風描述），之後每個工具都貼同一段，角色才會一致。</p>
+  </div>
+
+  <section class="tool card" id="t1">
+    <h2>① 劇本、對白、世界觀</h2>
+    <div class="fp"><div class="free"><div class="lab">免費首選</div>Gemini／ChatGPT／Claude 免費版</div><div class="paid"><div class="lab">付費升級</div>各家 Pro：長上下文、改稿更穩</div></div>
+    <div class="links"><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a><a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a><a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></div>
+    <ul><li>先給角色設定表再要對白</li><li>一次要三個版本，你選</li><li>改稿指令要具體：「第二幕太平，加一個讓主角失去東西的事件」</li></ul>
+    <pre class="prompt" id="p1">你是動畫編劇。角色設定表如下：【貼上】。
+請用三幕劇寫第一集 24 分鐘的分場大綱，每場 1–2 句，標出第一幕結尾的「不可回頭」和最後 30 秒。
+給我三個版本：A 正統、B 反轉開場、C 喜劇。繁體中文。</pre><button class="copy" data-copy="p1">複製</button>
+  </section>
+
+  <section class="tool card" id="t2">
+    <h2>② 角色圖、主視覺、分鏡</h2>
+    <div class="fp"><div class="free"><div class="lab">免費首選</div>Gemini 生圖（Nano Banana 2）<br><span class="quota">免費約 20 張／天；Pro 模型 2–3 張／天</span><br>Microsoft Designer<span class="quota">　每日有加速次數</span></div><div class="paid"><div class="lab">付費升級</div>Midjourney（風格最穩）<br>NovelAI（動漫特化、角色一致）</div></div>
+    <div class="links"><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a><a href="https://designer.microsoft.com" target="_blank" rel="noopener">Designer</a><a class="alt" href="https://www.midjourney.com" target="_blank" rel="noopener">Midjourney</a><a class="alt" href="https://novelai.net" target="_blank" rel="noopener">NovelAI</a></div>
+    <ul><li>一致性靠「同一段角色描述＋同一段畫風描述」每次都貼</li><li>先生角色三視圖，之後每張都附它當參考圖</li><li>分鏡要 8 格就生 8 張「草圖風、黑白、構圖明確」</li></ul>
+    <pre class="prompt" id="p2">日本電視動畫風格，賽璐珞上色，乾淨線條。
+角色：【設定表】。
+畫面：【場景＋動作＋光線方向】，16:9，無文字。
+整體色調：【例如：黃昏橘、冷藍夜】。</pre><button class="copy" data-copy="p2">複製</button>
+  </section>
+
+  <section class="tool card" id="t3">
+    <h2>③ 讓圖動起來（圖生影片）</h2>
+    <div class="fp"><div class="free"><div class="lab">免費首選（輪流用）</div>Kling<span class="quota">　約 66 點，每天或每月依帳號；5 秒片 20–60 點</span><br>Hailuo（MiniMax）<span class="quota">　每日少量</span><br>Luma<span class="quota">　約 30 次／月，720p</span><br>Pika<span class="quota">　少量</span><br><span class="quota">免費版都有浮水印、不可商用</span></div><div class="paid"><div class="lab">付費升級</div>Runway、Google AI Pro（Veo）、ChatGPT Plus（Sora）</div></div>
+    <div class="links"><a href="https://klingai.com" target="_blank" rel="noopener">Kling</a><a href="https://hailuoai.video" target="_blank" rel="noopener">Hailuo</a><a href="https://lumalabs.ai/dream-machine" target="_blank" rel="noopener">Luma</a><a href="https://pika.art" target="_blank" rel="noopener">Pika</a></div>
+    <ul><li>一次只動一件事；一個鏡頭 3–5 秒</li><li>圖生影片比文生影片穩十倍：先把圖做到滿意</li><li>30 秒 PV ＝ 6–8 個鏡頭＋字卡＋音樂</li></ul>
+    <pre class="prompt" id="p3">鏡頭緩慢推進，角色髮絲與衣角隨風微動，眼睛眨一次，背景光線緩慢變化。其餘保持不動。5 秒。</pre><button class="copy" data-copy="p3">複製</button>
+  </section>
+
+  <section class="tool card" id="t4">
+    <h2>④ 配音</h2>
+    <div class="fp"><div class="free"><div class="lab">免費首選</div>VOICEVOX：免費、離線、日系聲線（ずんだもん等），可調語速音高<br><span class="quota">每個聲線有使用條款，創作卡要註明</span></div><div class="paid"><div class="lab">付費升級</div>ElevenLabs<span class="quota">　免費 1 萬字元／月、無商用權</span></div></div>
+    <div class="links"><a href="https://voicevox.hiroshiba.jp" target="_blank" rel="noopener">VOICEVOX</a><a class="alt" href="https://elevenlabs.io" target="_blank" rel="noopener">ElevenLabs</a></div>
+    <ul><li>中文劇本請 AI 翻成日文，丟 VOICEVOX，一秒變番</li><li>中文配音：ElevenLabs 多語模型，或 Edge 瀏覽器「大聲朗讀」錄下來</li></ul>
+    <pre class="prompt" id="p4">把下面這段主旨翻成自然的日文旁白，適合動畫預告片，一句 10 字以內、共 3 句，附假名：【貼上】</pre><button class="copy" data-copy="p4">複製</button>
+  </section>
+
+  <section class="tool card" id="t5">
+    <h2>⑤ 音樂、音效</h2>
+    <div class="fp"><div class="free"><div class="lab">免費首選</div>DOVA-SYNDROME（日本免費 BGM 庫）<br>効果音ラボ（音效）<br>YouTube 音樂庫<br>Suno<span class="quota">　50 點／天，但免費版不能下載，只能分享連結</span></div><div class="paid"><div class="lab">付費升級</div>Suno Pro（可下載、商用）、Udio</div></div>
+    <div class="links"><a href="https://dova-s.jp" target="_blank" rel="noopener">DOVA-SYNDROME</a><a href="https://soundeffect-lab.info" target="_blank" rel="noopener">効果音ラボ</a><a href="https://studio.youtube.com" target="_blank" rel="noopener">YouTube 音樂庫</a><a class="alt" href="https://suno.com" target="_blank" rel="noopener">Suno</a></div>
+    <ul><li>BGM 庫搜「切ない」「疾走感」「日常」「ホラー」就有動畫味</li><li>音效比音樂更撐氣氛：風、腳步、門、心跳</li><li>用了哪首要在創作卡寫出處</li></ul>
+    <pre class="prompt" id="p5">J-pop anime opening, female vocal, upbeat, 150 BPM, bright synth and electric guitar, nostalgic chorus, Japanese lyrics about running toward the sky</pre><button class="copy" data-copy="p5">複製</button>
+  </section>
+
+  <section class="tool card" id="t6">
+    <h2>⑥ 剪輯合成</h2>
+    <div class="fp"><div class="free"><div class="lab">免費首選</div>CapCut（手機／電腦；字卡、轉場、自動字幕）<br>DaVinci Resolve（專業級免費）</div><div class="paid"><div class="lab">付費升級</div>Premiere Pro</div></div>
+    <div class="links"><a href="https://www.capcut.com" target="_blank" rel="noopener">CapCut</a><a href="https://www.blackmagicdesign.com/products/davinciresolve" target="_blank" rel="noopener">DaVinci</a></div>
+    <ul><li>節奏公式：字卡 2 秒 → 鏡頭 3 秒 → 字卡 2 秒……最後一張字卡是標題</li><li>素材放一個資料夾，命名 01_、02_</li><li>輸出 1080p、≤3 分鐘</li></ul>
+    <pre class="prompt" id="p6">請把這段大綱做成 30 秒預告片分鏡：8 個鏡頭，每個標秒數、畫面描述（可直接拿去生圖）、字卡文字 10 字內。第 7 格是最強的一句，第 8 格是標題。</pre><button class="copy" data-copy="p6">複製</button>
+  </section>
+
+  <section class="tool card" id="t7">
+    <h2>⑦ Vtuber</h2>
+    <div class="fp"><div class="free"><div class="lab">免費首選</div>VRoid Studio（做 3D 模）＋ VSeeFace（3D 動）<br>VTube Studio（Live2D 動，免費有浮水印）<br>OBS（錄影）</div><div class="paid"><div class="lab">付費升級</div>Live2D 模型外包、Cubism Pro</div></div>
+    <div class="links"><a href="https://vroid.com/studio" target="_blank" rel="noopener">VRoid Studio</a><a href="https://www.vseeface.icu" target="_blank" rel="noopener">VSeeFace</a><a href="https://denchisoft.com" target="_blank" rel="noopener">VTube Studio</a><a href="https://obsproject.com" target="_blank" rel="noopener">OBS</a></div>
+    <ul><li>一台筆電＋webcam 就能動；手機用 VTube Studio</li><li>期末可交「配信存檔 3 分鐘」：介紹角色、演一段第一集的台詞</li></ul>
+    <pre class="prompt" id="p7">我要做一個 Vtuber 角色，設定如下：【主角設定】。請給我：3 個名字候選、一句自我介紹（15 字）、開播固定台詞、VRoid 外觀描述（髮型、髮色、服裝、配件、配色）。</pre><button class="copy" data-copy="p7">複製</button>
+  </section>
+
+  <section class="tool card" id="t8">
+    <h2>⑧ 漫畫、插畫、靜態作品</h2>
+    <div class="fp"><div class="free"><div class="lab">免費首選</div>MediBang Paint、ibisPaint（手機可畫）<br>Canva 漫畫模板<br>AI 生底圖＋自己描線上色</div><div class="paid"><div class="lab">付費升級</div>Clip Studio Paint（有試用）</div></div>
+    <div class="links"><a href="https://medibangpaint.com" target="_blank" rel="noopener">MediBang</a><a href="https://ibispaint.com" target="_blank" rel="noopener">ibisPaint</a><a href="https://www.canva.com" target="_blank" rel="noopener">Canva</a></div>
+    <ul><li>四格最划算：四張圖、四句對白，一個反轉</li><li>AI 當參考、自己畫線稿，「原創性與個人聲音」會看得出來</li><li>靜態作品要排成 PDF 或翻頁影片</li></ul>
+    <pre class="prompt" id="p8">把我的第一集濃縮成四格漫畫：每格一句畫面描述＋一句對白（15 字內），第四格要是反轉或鉤子。然後用同一個角色設定畫出四格，等寬、繁體中文對白。</pre><button class="copy" data-copy="p8">複製</button>
+  </section>
+
+  <section class="tool card" id="t9">
+    <h2>⑨ 3D、遊戲、互動、網頁</h2>
+    <div class="fp"><div class="free"><div class="lab">免費首選</div>Meshy／Tripo（文字→3D）<span class="quota">　Meshy 免費 100 點／月，一個模型 20 點</span><br>Blender、Godot<br>Twine（文字互動小說，不用程式）<br>Bitsy（像素小遊戲）<br>Netlify Drop（網頁上線）</div><div class="paid"><div class="lab">付費升級</div>Unity Muse、Rosebud AI</div></div>
+    <div class="links"><a href="https://www.meshy.ai" target="_blank" rel="noopener">Meshy</a><a href="https://www.tripo3d.ai" target="_blank" rel="noopener">Tripo</a><a href="https://twinery.org" target="_blank" rel="noopener">Twine</a><a href="https://bitsy.org" target="_blank" rel="noopener">Bitsy</a><a href="https://godotengine.org" target="_blank" rel="noopener">Godot</a><a href="https://app.netlify.com/drop" target="_blank" rel="noopener">Netlify Drop</a></div>
+    <ul><li>做 demo 不做完整遊戲：一個房間、一個選擇、一個結局</li><li>Twine 一小時能把第一集做成「選擇你的結局」</li><li>請 Claude／Gemini 直接寫一頁 HTML，Netlify Drop 拖上去就上線</li></ul>
+    <pre class="prompt" id="p9">把我的第一集改成 Twine 互動小說：5 個段落、3 個選擇點、2 個結局。每段 80 字內，用 Twine 的 [[連結]] 語法輸出。</pre><button class="copy" data-copy="p9">複製</button>
+  </section>
+
+  <section class="card gold" id="flow">
+    <h3>30 秒 PV 流程（課堂示範）</h3>
+    <ol style="font-size:14px;line-height:1.7;padding-left:20px;margin:0">
+      <li>角色設定表（① 劇本工具）</li>
+      <li>Gemini 生三張：三視圖 → 主視覺 → 關鍵場景（②）</li>
+      <li>Kling／Hailuo 讓兩張動起來（③）</li>
+      <li>主旨翻日文 → VOICEVOX 念（④）</li>
+      <li>DOVA 抓 BGM、効果音ラボ抓一個音效（⑤）</li>
+      <li>CapCut 合成：字卡 2 秒／鏡頭 3 秒／標題收尾，輸出 1080p（⑥）</li>
+    </ol>
+  </section>
+
+  <section class="card ok" id="rules">
+    <h3>規矩</h3>
+    <ul>
+      <li>每個 AI 產物都標註：哪一步、哪個工具、你改了什麼</li>
+      <li>不用現成角色與 IP：原創角色、原創名字</li>
+      <li>素材出處寫清楚：BGM、音效、VOICEVOX 聲線各有使用條款</li>
+      <li>AI 做的部分不扣分；假裝是自己做的才扣分</li>
+    </ul>
+  </section>
+
+  <section class="card accent" id="final">
+    <h3>期末：作品 ＋ 創作卡</h3>
+    <p class="small"><b>形式不拘</b>，但要可觀賞（影片連結、網頁、PDF、錄影），可觀賞部分 ≤ 3 分鐘；<b>不是心得報告</b>。繳交表單 12/8 公布。</p>
+    <p><b>創作卡欄位（先準備）</b></p>
+    <ol style="font-size:14px;line-height:1.7;padding-left:20px;margin:0">
+      <li>作品名、形式、一句話主旨</li>
+      <li>創作動機；和這門課的連結（哪一週、哪部作品、哪個概念）</li>
+      <li>流程與分工：步驟、每步的工具、AI 做了什麼、你做了什麼、改了幾版</li>
+      <li>投入時數（誠實填，不影響分數）</li>
+      <li>原創聲明：素材來源、有無使用現成 IP</li>
+      <li>最想被看的 30 秒（起始秒數或頁碼）</li>
+      <li>（選，加分）製作過程分享：3 分鐘影片或 500 字，或分享會上台</li>
+    </ol>
+    <p class="small" style="margin-top:8px">評分：完成度 25／創作意圖與課程連結 20／技術或工藝 20／原創性與個人聲音 20／說明透明度 15；分享另加分。每個人會收到分數與評語。</p>
+  </section>
+
+  <div class="row" style="margin:16px 0"><a class="btn ghost" href="../gallery.html">回畫廊</a><a class="btn ghost" href="../index.html">我的第一集</a></div>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<script>
+let tt; function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),1800); }
+document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{ try{ await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent); toast("已複製"); }catch(e){ toast("請長按文字手動複製"); } }));
+</script>
+</body>
+</html>

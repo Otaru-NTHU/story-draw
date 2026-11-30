@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 輔助創作工作坊 投影</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{ --ink:#F1ECF7; --muted:#A79FC0; --primary:#B8AEE0; --accent:#F08EA3; --gold:#F6B94E; --bg:#1B1627; --card:#262036; --line:#3A3250; --ok:#5FC79C;
+  --display:"Noto Serif TC",serif; --body:"Noto Sans TC","Microsoft JhengHei",sans-serif; color-scheme:dark; }
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);overflow:hidden}
+body{background:radial-gradient(120vmin 80vmin at 80% -10%,#3a2d5c 0%,transparent 60%),radial-gradient(90vmin 70vmin at -10% 110%,#4a2538 0%,transparent 60%),var(--bg)}
+.stage{position:fixed;inset:0;display:grid;place-items:center}
+.slide{width:min(100vw,177.78vh);height:min(56.25vw,100vh);padding:6vmin 7vmin;display:none;flex-direction:column;justify-content:center;position:relative}
+.slide.on{display:flex}
+.kicker{font-size:2.2vmin;letter-spacing:.14em;color:var(--muted);margin-bottom:1.5vmin}
+h1{font-family:var(--display);font-size:8.5vmin;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-size:5.6vmin;margin:0 0 2.6vmin;color:var(--primary)}
+.sub{font-size:3.2vmin;color:var(--accent);margin-top:3vmin}
+ul.b{list-style:none;padding:0;margin:0;font-size:3.3vmin;line-height:1.7}
+ul.b li{padding-left:3.2vmin;position:relative;margin:.7vmin 0}
+ul.b li::before{content:"";position:absolute;left:0;top:1.45vmin;width:1.4vmin;height:1.4vmin;border-radius:50%;background:var(--accent)}
+.aside{margin-top:3vmin;padding:1.6vmin 2.4vmin;border-left:.6vmin solid var(--gold);background:var(--card);font-size:2.7vmin}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:4vmin;align-items:start}
+.qr .code{background:#fff;padding:2vmin;border-radius:2vmin;width:36vmin;height:36vmin;display:grid;place-items:center}
+.qr .code img,.qr .code canvas{width:32vmin;height:32vmin}
+.url{font-family:ui-monospace,Menlo,monospace;font-size:2.6vmin;color:var(--gold);margin-top:2vmin;word-break:break-all}
+table.ag{border-collapse:collapse;font-size:3.2vmin}
+table.ag td{padding:1vmin 2vmin;border-bottom:1px solid var(--line)}
+table.ag td:first-child{color:var(--gold);font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+table.map{border-collapse:collapse;width:100%;font-size:2.55vmin}
+table.map th{font-size:2vmin;color:var(--muted);text-align:left;padding:.6vmin 1.4vmin;font-weight:600}
+table.map td{padding:.9vmin 1.4vmin;border-top:1px solid var(--line);vertical-align:top}
+table.map td:first-child{color:var(--ink);font-weight:700;white-space:nowrap}
+table.map td:nth-child(2){color:var(--ok)}
+table.map td:nth-child(3){color:var(--muted)}
+.tool .fp{display:grid;grid-template-columns:1fr 1fr;gap:2vmin;margin-bottom:2.2vmin}
+.tool .fp div{padding:1.4vmin 2vmin;border-radius:1.4vmin;background:var(--card);border:1px solid var(--line);font-size:2.5vmin;line-height:1.5}
+.tool .fp .lab{font-size:1.8vmin;letter-spacing:.1em;margin-bottom:.4vmin}
+.tool .fp .free .lab{color:var(--ok)} .tool .fp .paid .lab{color:var(--muted)}
+.tool ul.b{font-size:2.8vmin}
+.tool pre{margin:2vmin 0 0;padding:1.4vmin 2vmin;border-radius:1.2vmin;background:#120e1b;border:1px dashed var(--line);font:2.1vmin/1.55 var(--body);white-space:pre-wrap;color:var(--gold)}
+.tool pre::before{content:"示範 prompt　";color:var(--muted);font-size:1.8vmin}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:2vmin}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:1.6vmin;padding:2vmin 2.4vmin;min-height:16vmin}
+.flow .n{font-family:var(--display);font-size:5vmin;color:var(--gold);line-height:1}
+.flow .t{font-size:2.9vmin;font-weight:700;margin:.8vmin 0 .4vmin}
+.flow .d{font-size:2.3vmin;color:var(--muted)}
+.foot{position:absolute;left:7vmin;right:7vmin;bottom:3vmin;display:flex;justify-content:space-between;font-size:1.9vmin;color:var(--muted)}
+.bar{position:fixed;left:0;bottom:0;height:.6vmin;background:var(--accent);transition:width .3s}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<div class="bar" id="bar"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="deck.js"></script>
+<script>
+const D=window.DECK, S=D.slides, stage=document.getElementById("stage");
+const url=u=>u==="@handout"?D.handoutUrl:u==="@gallery"?D.galleryUrl:u;
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(){
+  stage.innerHTML=S.map((s,i)=>{
+    let body="", cls="";
+    if(s.type==="cover") body=`<div class="kicker">${s.kicker}</div><h1>${s.title}</h1><div class="sub">${s.sub||""}</div>`;
+    else if(s.type==="content") body=`<h2>${s.title}</h2><ul class="b">${s.bullets.map(b=>`<li>${b}</li>`).join("")}</ul>${s.aside?`<div class="aside">${s.aside}</div>`:""}`;
+    else if(s.type==="agenda") body=`<h2>${s.title}</h2><table class="ag">${s.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>${s.aside?`<div class="aside">${s.aside}</div>`:""}`;
+    else if(s.type==="qr"){ cls="qr"; body=`<h2>${s.title}</h2><div class="two"><div class="code" id="qr${i}"></div><div><ul class="b">${s.steps.map(b=>`<li>${b}</li>`).join("")}</ul><div class="url">${url(s.url)}</div></div></div>`; }
+    else if(s.type==="map") body=`<h2>${s.title}</h2><table class="map"><tr><th>想做的</th><th>免費首選</th><th>付費升級</th></tr>${s.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table>`;
+    else if(s.type==="tool"){ cls="tool"; body=`<h2>${s.title}</h2><div class="fp"><div class="free"><div class="lab">免費首選</div>${s.free}</div><div class="paid"><div class="lab">付費升級</div>${s.paid}</div></div><ul class="b">${s.tips.map(b=>`<li>${b}</li>`).join("")}</ul><pre>${esc(s.prompt)}</pre>`; }
+    else if(s.type==="flow") body=`<h2>${s.title}</h2><div class="flow">${s.steps.map((st,j)=>`<div><div class="n">${j+1}</div><div class="t">${st[0]}</div><div class="d">${st[1]||""}</div></div>`).join("")}</div>`;
+    return `<section class="slide ${cls}" data-i="${i}">${body}<div class="foot"><span>${D.title}</span><span>${i+1} / ${S.length}</span></div></section>`;
+  }).join("");
+  S.forEach((s,i)=>{ if(s.type==="qr"){ try{ new QRCode(document.getElementById("qr"+i),{text:url(s.url),width:512,height:512,correctLevel:QRCode.CorrectLevel.M}); }catch(e){} } });
+}
+let cur=0; const ch=("BroadcastChannel" in window)?new BroadcastChannel("workshopdeck"):null;
+function go(i,silent){
+  i=Math.max(0,Math.min(S.length-1,i)); cur=i;
+  document.querySelectorAll(".slide").forEach(el=>el.classList.toggle("on",+el.dataset.i===i));
+  document.getElementById("bar").style.width=((i+1)/S.length*100)+"%";
+  if(location.hash!=="#"+(i+1)) history.replaceState(null,"","#"+(i+1));
+  if(!silent){ ch&&ch.postMessage({i}); try{localStorage.setItem("workshopdeck-i",String(i));}catch(e){} }
+}
+ch&&(ch.onmessage=e=>{ if(typeof e.data.i==="number"&&e.data.i!==cur) go(e.data.i,true); });
+window.addEventListener("hashchange",()=>{ const i=(parseInt(location.hash.slice(1),10)||1)-1; if(i!==cur) go(i); });
+window.addEventListener("storage",e=>{ if(e.key==="workshopdeck-i"){ const i=+e.newValue; if(i!==cur) go(i,true); } });
+document.addEventListener("keydown",e=>{
+  if(["ArrowRight","ArrowDown","PageDown"," ","Enter"].includes(e.key)){ e.preventDefault(); go(cur+1); }
+  else if(["ArrowLeft","ArrowUp","PageUp","Backspace"].includes(e.key)){ e.preventDefault(); go(cur-1); }
+  else if(e.key==="Home") go(0); else if(e.key==="End") go(S.length-1);
+  else if(e.key==="f"||e.key==="F"){ document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{}); }
+});
+document.addEventListener("click",e=>{ if(e.clientX>innerWidth*0.7) go(cur+1); else if(e.clientX<innerWidth*0.3) go(cur-1); });
+render(); go(Math.max(0,(parseInt(location.hash.slice(1),10)||1)-1),true);
+</script>
+</body>
+</html>

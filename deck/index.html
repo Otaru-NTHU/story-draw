@@ -123,6 +123,7 @@ function go(i,silent){
   onEnter(S[i]);
 }
 ch&&(ch.onmessage=e=>{ if(typeof e.data.i==="number"&&e.data.i!==cur) go(e.data.i,true); });
+window.addEventListener("hashchange",()=>{ const i=(parseInt(location.hash.slice(1),10)||1)-1; if(i!==cur) go(i); });
 window.addEventListener("storage",e=>{ if(e.key==="storydeck-i"){ const i=+e.newValue; if(i!==cur) go(i,true); } });
 document.addEventListener("keydown",e=>{
   if(e.target.tagName==="INPUT") return;
