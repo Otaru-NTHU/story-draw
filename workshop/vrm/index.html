@@ -198,8 +198,8 @@ const ang=(a,b,c)=>{ const u=new THREE.Vector3(b.x-a.x,b.y-a.y,b.z-a.z), v=new T
 function applyHands(res){
   const seen={left:false,right:false};
   if(res&&res.worldLandmarks){ res.worldLandmarks.forEach((W,h)=>{
-    const lab=(res.handednesses||res.handedness)[h][0].categoryName; // MediaPipe 以鏡像假設標記：Left = 畫面左 = 使用者右手 = 模型左手
-    const side=lab==="Left"?"left":"right"; seen[side]=true;
+    const lab=(res.handednesses||res.handedness)[h][0].categoryName; // 鏡像：使用者右手 → 模型左手（與手臂一致）
+    const side=lab==="Left"?"right":"left"; seen[side]=true;
     for(const f in FING){ const [a,b,c,d]=FING[f]; const w=W[0];
       const t=[ang(w,W[a],W[b]),ang(W[a],W[b],W[c]),ang(W[b],W[c],W[d])];
       if(f==="Thumb") t[0]*=0.5;
@@ -227,7 +227,7 @@ function applyFace(res){
   if(res.facialTransformationMatrixes&&res.facialTransformationMatrixes[0]){
     const m=new THREE.Matrix4().fromArray(res.facialTransformationMatrixes[0].data);
     const e=new THREE.Euler().setFromRotationMatrix(m,"YXZ");
-    sm.yaw=lerp(sm.yaw,e.y*kH,0.35); sm.pitch=lerp(sm.pitch,e.x*kH,0.35); sm.roll=lerp(sm.roll,-e.z*kH,0.35);
+    sm.yaw=lerp(sm.yaw,e.y*kH,0.35); sm.pitch=lerp(sm.pitch,e.x*kH,0.35); sm.roll=lerp(sm.roll,e.z*kH,0.35);
     const head=vrm.humanoid.getNormalizedBoneNode("head"), neck=vrm.humanoid.getNormalizedBoneNode("neck");
     if(head){ head.rotation.set(sm.pitch*0.7,sm.yaw*0.7,sm.roll*0.7); }
     if(neck){ neck.rotation.set(sm.pitch*0.3,sm.yaw*0.3,sm.roll*0.3); }
