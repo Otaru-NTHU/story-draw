@@ -87,7 +87,9 @@ async function loadVRM(url){
     VRMUtils.rotateVRM0(vrm); scene.add(vrm.scene);
     // 放下手臂
     const arm=(n,z)=>{ const b=vrm.humanoid.getNormalizedBoneNode(n); if(b) b.rotation.z=z; };
-    arm("leftUpperArm",1.2); arm("rightUpperArm",-1.2);
+    arm("leftUpperArm",-1.2); arm("rightUpperArm",1.2);
+    // 對準頭部
+    const hb=vrm.humanoid.getNormalizedBoneNode("head"); if(hb){ const p=new THREE.Vector3(); hb.getWorldPosition(p); camera.position.set(0,p.y-0.05,1.1); camera.lookAt(0,p.y-0.1,0); }
     st("模型載入完成。按「開始追蹤」。");
   }catch(e){ st("模型載入失敗："+e.message); }
 }
