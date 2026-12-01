@@ -7,6 +7,18 @@ service cloud.firestore {
     function isTeacher() { return signedIn() && request.auth.token.email == "otaru.pro@gmail.com"; }
     function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
 
+    // 課堂即時互動（表情、彈幕）：不用登入；只能新增、內容有長度限制；老師可刪
+    match /live/{lid}/msgs/{mid} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(["kind","text","nick","t"])
+        && request.resource.data.kind in ["emoji","dm"]
+        && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 60
+        && request.resource.data.nick is string && request.resource.data.nick.size() <= 12
+        && request.resource.data.t == request.time;
+      allow update: if false;
+      allow delete: if isTeacher();
+    }
+
     match /sessions/{sid} {
       // 場次狀態（phase、抽籤進度、前三名揭曉）：大家可讀，只有老師可寫
       allow read: if signedIn();

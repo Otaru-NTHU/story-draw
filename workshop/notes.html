@@ -33,6 +33,12 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family
 #demo .blk pre{white-space:pre-wrap;font:14px/1.6 inherit;margin:0}
 #demo button{font:inherit;font-size:12px;padding:3px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .links a{font-size:12px;color:var(--accent)}
+#dmlist{margin-top:12px;border-top:1px solid var(--line);padding-top:8px;max-height:40vh;overflow:auto}
+#dmlist .lab{font-size:12px;letter-spacing:.1em;color:var(--gold);display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+#dmlist .m{font-size:14px;line-height:1.5;padding:4px 0;border-bottom:1px dashed var(--line)}
+#dmlist .m b{color:var(--gold);font-weight:500;margin-right:6px;font-size:12px}
+#dmlist .m small{color:var(--muted);margin-left:6px}
+#dmlist button{font:inherit;font-size:12px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 </style>
 </head>
 <body>
@@ -49,8 +55,13 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family
   <div class="side">
     <div class="next"><div class="lab">下一頁</div><div class="t" id="nx"></div></div>
     <div class="list" id="list"></div>
+    <div id="dmlist"><div class="lab"><span>彈幕（最近 40 則）</span><button id="dmclear" title="刪掉這場所有表情與彈幕">清空</button></div><div id="dms"></div></div>
   </div>
 </div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="../firebase-config.js"></script>
 <script src="deck.js"></script>
 <script src="demo.js"></script>
 <script>
@@ -81,6 +92,28 @@ let t0=null; const tb=document.getElementById("timer");
 tb.onclick=()=>{ t0=t0?null:Date.now(); if(!t0) tb.textContent="計時 00:00"; };
 setInterval(()=>{ const d=new Date(); document.getElementById("clock").textContent=d.toTimeString().slice(0,5); if(t0){ const s=Math.floor((Date.now()-t0)/1000); tb.textContent=`計時 ${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`; } },1000);
 let i0=0; try{ i0=parseInt(localStorage.getItem("workshopdeck-i")||"0",10)||0; }catch(e){} show(i0,true);
+</script>
+<script>
+(function(){
+  try{
+    if(!window.firebase||!window.FIREBASE_CONFIG) return;
+    firebase.initializeApp(window.FIREBASE_CONFIG);
+    const db=firebase.firestore(), col=db.collection("live").doc(window.LIVE_ID).collection("msgs"), box=document.getElementById("dms");
+    const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    col.where("kind","==","dm").orderBy("t","desc").limit(40).onSnapshot(snap=>{
+      box.innerHTML=snap.docs.map(d=>{ const m=d.data(); const t=m.t?m.t.toDate():null; const hh=t?t.toTimeString().slice(0,5):"";
+        return `<div class="m">${m.nick?`<b>${esc(m.nick)}</b>`:""}${esc(m.text)}<small>${hh}</small></div>`; }).join("")||'<div class="m" style="color:var(--muted)">還沒有彈幕</div>';
+    },e=>{ box.innerHTML='<div class="m" style="color:var(--muted)">讀不到（'+esc(e.message)+'）</div>'; });
+    document.getElementById("dmclear").onclick=async()=>{
+      if(!confirm("刪掉這場所有表情與彈幕？")) return;
+      try{
+        if(!firebase.auth().currentUser){ const pw=prompt("老師密碼（"+window.TEACHER_EMAIL+"）"); if(!pw) return; await firebase.auth().signInWithEmailAndPassword(window.TEACHER_EMAIL,pw); }
+        let n=0; while(true){ const snap=await col.limit(300).get(); if(snap.empty) break; const b=db.batch(); snap.docs.forEach(d=>b.delete(d.ref)); await b.commit(); n+=snap.size; if(snap.size<300) break; }
+        alert("已刪 "+n+" 則");
+      }catch(e){ alert("失敗："+e.message); }
+    };
+  }catch(e){}
+})();
 </script>
 </body>
 </html>

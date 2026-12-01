@@ -52,15 +52,26 @@ table.map td:nth-child(3){color:var(--muted)}
 .foot{position:absolute;left:7vmin;right:7vmin;bottom:3vmin;display:flex;justify-content:space-between;font-size:1.9vmin;color:var(--muted)}
 .bar{position:fixed;left:0;bottom:0;height:.6vmin;background:var(--accent);transition:width .3s}
 </style>
+#live{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+#live.off{display:none}
+.dm{position:absolute;left:100vw;white-space:nowrap;font-size:3.4vmin;font-weight:700;color:#fff;text-shadow:0 0 .6vmin #000,0 0 1.6vmin rgba(0,0,0,.9);animation:dm 9s linear forwards}
+.dm .nk{color:var(--gold);font-size:2.4vmin;margin-right:.8vmin}
+@keyframes dm{to{transform:translateX(calc(-100vw - 100%))}}
+.em{position:absolute;bottom:-10vmin;font-size:7vmin;animation:em 2.8s ease-out forwards;filter:drop-shadow(0 0 1vmin rgba(0,0,0,.6))}
+@keyframes em{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1;transform:translateY(-12vmin) scale(1.1)}100%{transform:translateY(-70vmin) scale(1.4);opacity:0}}
 </head>
 <body>
 <div class="stage" id="stage"></div>
 <div class="bar" id="bar"></div>
+<div id="live"></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="../firebase-config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="deck.js"></script>
 <script>
 const D=window.DECK, S=D.slides, stage=document.getElementById("stage");
-const url=u=>u==="@handout"?D.handoutUrl:u==="@gallery"?D.galleryUrl:u;
+const url=u=>u==="@handout"?D.handoutUrl:u==="@gallery"?D.galleryUrl:u==="@live"?D.liveUrl:u;
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function render(){
   stage.innerHTML=S.map((s,i)=>{
@@ -94,10 +105,35 @@ document.addEventListener("keydown",e=>{
   if(["ArrowRight","ArrowDown","PageDown"," ","Enter"].includes(e.key)){ e.preventDefault(); go(cur+1); }
   else if(["ArrowLeft","ArrowUp","PageUp","Backspace"].includes(e.key)){ e.preventDefault(); go(cur-1); }
   else if(e.key==="Home") go(0); else if(e.key==="End") go(S.length-1);
+  else if(e.key==="d"||e.key==="D"){ document.getElementById("live").classList.toggle("off"); }
   else if(e.key==="f"||e.key==="F"){ document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{}); }
 });
 document.addEventListener("click",e=>{ if(e.target.closest("video")) return; if(e.clientX>innerWidth*0.7) go(cur+1); else if(e.clientX<innerWidth*0.3) go(cur-1); });
 render(); go(Math.max(0,(parseInt(location.hash.slice(1),10)||1)-1),true);
+
+/* ===== 即時互動：表情特效與彈幕 ===== */
+(function(){
+  try{
+    if(!window.firebase||!window.FIREBASE_CONFIG) return;
+    firebase.initializeApp(window.FIREBASE_CONFIG);
+    const db=firebase.firestore(), live=document.getElementById("live");
+    const lanes=8; let lane=0; const start=firebase.firestore.Timestamp.now();
+    function dm(text,nick){
+      const el=document.createElement("div"); el.className="dm";
+      el.innerHTML=(nick?`<span class="nk">${esc(nick)}</span>`:"")+esc(text);
+      el.style.top=(6+lane*7)+"vh"; lane=(lane+1)%lanes;
+      live.appendChild(el); setTimeout(()=>el.remove(),9500);
+    }
+    function em(ch){
+      const n=1+Math.floor(Math.random()*2);
+      for(let k=0;k<n;k++){ const el=document.createElement("div"); el.className="em"; el.textContent=ch;
+        el.style.left=(5+Math.random()*90)+"vw"; el.style.animationDelay=(k*0.15)+"s"; live.appendChild(el); setTimeout(()=>el.remove(),3200); }
+    }
+    db.collection("live").doc(window.LIVE_ID).collection("msgs").where("t",">",start).orderBy("t")
+      .onSnapshot(snap=>{ snap.docChanges().forEach(c=>{ if(c.type!=="added") return; const d=c.doc.data(); if(!d.t) return;
+        if(d.kind==="emoji") em(d.text); else if(d.kind==="dm") dm(d.text,d.nick); }); },e=>console.warn("live",e));
+  }catch(e){ console.warn("live init",e); }
+})();
 </script>
 </body>
 </html>

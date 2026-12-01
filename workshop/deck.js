@@ -4,6 +4,7 @@ window.DECK = {
   title: "AI 輔助創作工作坊",
   handoutUrl: "https://otaru-nthu.github.io/story-draw/workshop/handout.html",
   galleryUrl: "https://otaru-nthu.github.io/story-draw/gallery.html",
+  liveUrl: "https://otaru-nthu.github.io/story-draw/workshop/live.html",
   slides: [
     { type:"agenda", title:"接下來幾週", rows:[
         ["12/1 今天","AI 輔助創作工作坊：免費工具怎麼把想法做出來"],
@@ -39,6 +40,14 @@ window.DECK = {
         "期末作品的說明也在裡面",
         "會持續更新，用同一個網址"],
       notes:`給 1 分鐘讓大家掃。今天講的每個工具手冊頁都有連結，不用抄。` },
+
+    { type:"qr", title:"無聊就按：表情與彈幕", url:"@live", steps:[
+        "按表情，投影幕會飛出來",
+        "有問題直接打字發彈幕，我會看到",
+        "整堂課都開著；不用登入"],
+      notes:`給 1 分鐘掃。示範按一個表情、發一條彈幕給大家看。
+彈幕會跑過投影幕上方，小抄頁也會列出最近的彈幕，看到問題就順手回。
+按 D 可以暫時關掉投影幕上的特效（彈幕太多的時候）。` },
 
     { type:"content", title:"一個原則：AI 做草稿，你做決定", bullets:[
         "AI 的第一版一定<b>平均</b>。它給的是「最多人會這樣做」的版本",

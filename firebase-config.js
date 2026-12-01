@@ -13,3 +13,6 @@ window.TEACHER_EMAIL = "otaru.pro@gmail.com";
 
 // 本學期場次代碼；改成新字串＝全新的一場（舊資料仍保留）
 window.SESSION_ID = "2026-11-17";
+
+// 課堂即時互動（表情／彈幕）場次代碼；每次上課可改
+window.LIVE_ID = "workshop-2026-12-01";

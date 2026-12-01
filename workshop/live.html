@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>表情與彈幕</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#F1ECF7;--muted:#A79FC0;--primary:#B8AEE0;--accent:#F08EA3;--gold:#F6B94E;--bg:#1B1627;--card:#262036;--line:#3A3250;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;min-height:100%}
+body{background:radial-gradient(80vmin 60vmin at 80% -10%,#3a2d5c 0%,transparent 60%),var(--bg)}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:8px 0 2px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.emos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.emos button{font-size:38px;line-height:1;padding:14px 0;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:transform .08s}
+.emos button:active{transform:scale(.85)}
+.emos button:disabled{opacity:.4}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.row{display:flex;gap:8px;margin-top:8px}
+.row input{flex:1}
+.row button{font:inherit;font-weight:700;font-size:16px;padding:0 18px;border-radius:12px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+.row button:disabled{opacity:.4}
+.st{font-size:13px;color:var(--gold);min-height:1.4em;margin-top:8px}
+.cnt{text-align:right;font-size:12px;color:var(--muted)}
+.links{margin-top:28px;font-size:14px;display:flex;gap:14px;flex-wrap:wrap}
+.links a{color:var(--primary)}
+.fly{position:fixed;font-size:40px;pointer-events:none;animation:fly 1.4s ease-out forwards}
+@keyframes fly{0%{transform:translateY(0) scale(.8);opacity:1}100%{transform:translateY(-60vh) scale(1.5);opacity:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>表情與彈幕</h1>
+  <div class="sub">按表情會飛到投影幕上；有問題直接打字發彈幕，老師看得到。</div>
+  <div class="emos" id="emos"></div>
+  <label>暱稱（可不填）</label>
+  <input id="nick" maxlength="12" placeholder="例：吱吱">
+  <label>彈幕／問題</label>
+  <div class="row"><input id="text" maxlength="60" placeholder="60 字內，Enter 送出" autocomplete="off"><button id="send">發射</button></div>
+  <div class="cnt"><span id="n">0</span> / 60</div>
+  <div class="st" id="st"></div>
+  <div class="links"><a href="handout.html">工具手冊</a><a href="../gallery.html">畫廊</a></div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="../firebase-config.js"></script>
+<script>
+const $=id=>document.getElementById(id), st=m=>$("st").textContent=m;
+firebase.initializeApp(window.FIREBASE_CONFIG);
+const col=firebase.firestore().collection("live").doc(window.LIVE_ID).collection("msgs");
+const EM=["👍","😂","❤️","😮","👏","🔥","🤔","💤"];
+$("emos").innerHTML=EM.map(e=>`<button data-e="${e}">${e}</button>`).join("");
+try{ $("nick").value=localStorage.getItem("live-nick")||""; }catch(e){}
+$("nick").addEventListener("change",()=>{ try{localStorage.setItem("live-nick",$("nick").value.trim());}catch(e){} });
+$("text").addEventListener("input",()=>$("n").textContent=$("text").value.length);
+let emoCool=false, dmCool=false;
+async function send(kind,text){
+  text=(text||"").trim(); if(!text) return;
+  try{ await col.add({kind,text,nick:$("nick").value.trim().slice(0,12),t:firebase.firestore.FieldValue.serverTimestamp()}); return true; }
+  catch(e){ st("送不出去："+e.message); return false; }
+}
+$("emos").addEventListener("click",async e=>{
+  const b=e.target.closest("button"); if(!b||emoCool) return;
+  const f=document.createElement("div"); f.className="fly"; f.textContent=b.dataset.e; const r=b.getBoundingClientRect(); f.style.left=(r.left+r.width/2-20)+"px"; f.style.top=(r.top)+"px"; document.body.appendChild(f); setTimeout(()=>f.remove(),1500);
+  emoCool=true; document.querySelectorAll("#emos button").forEach(x=>x.disabled=true);
+  await send("emoji",b.dataset.e);
+  setTimeout(()=>{ emoCool=false; document.querySelectorAll("#emos button").forEach(x=>x.disabled=false); },1200);
+});
+async function sendDm(){
+  if(dmCool) return; const t=$("text").value; if(!t.trim()) return;
+  dmCool=true; $("send").disabled=true;
+  if(await send("dm",t)){ $("text").value=""; $("n").textContent="0"; st("發射了。"); }
+  setTimeout(()=>{ dmCool=false; $("send").disabled=false; },4000);
+}
+$("send").onclick=sendDm; $("text").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); sendDm(); } });
+</script>
+</body>
+</html>
