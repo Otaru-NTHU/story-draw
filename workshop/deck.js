@@ -1,10 +1,27 @@
 // AI 輔助創作工作坊 — 投影片內容與講稿（投影與小抄共用）
 // 免費額度核對日：2026-11-30。額度每月都在變，上課前再看一眼各官網。
 window.DECK = {
-  title: "動漫文化賞析 ・ AI 輔助創作工作坊",
+  title: "AI 輔助創作工作坊",
   handoutUrl: "https://otaru-nthu.github.io/story-draw/workshop/handout.html",
   galleryUrl: "https://otaru-nthu.github.io/story-draw/gallery.html",
   slides: [
+    { type:"agenda", title:"接下來幾週", rows:[
+        ["12/1 今天","AI 輔助創作工作坊：免費工具怎麼把想法做出來"],
+        ["12/8","Zoy 遊戲美術演講（沉默之丘 f）"],
+        ["12/15","停課"],
+        ["12/22","期末考週，不上課。線上開放創作 Q&A；到場的人現場點片、只看片"],
+        ["12/29","期末分享會（報名制，每人 5 分鐘，加分）"],
+        ["1/5（一）23:59","期末作品繳交：形式不拘，詳細規則 12/8 公布"]],
+      aside:"期末作品不是今天的作業；今天只是把工具箱打開。沒來分享會、有交作品就有分。",
+      notes:`先講接下來幾週，讓大家安排考試。
+12/22 體諒考試：不上課，線上 Q&A（Discord），到場的人點片。
+12/29 分享會報名制、每人 5 分鐘、加分；不能來的可以上傳分享（形式再說）。
+期末作品形式不拘，12/8 公布細則。今天的工作坊不要求交任何東西。` },
+
+    { type:"video", src:"media/opening_480p.mp4", title:"所有動畫片頭會用到的梗", sub:"4 分 25 秒。看完再開始。",
+      notes:`輕鬆開場。播完只講一句：「所有片頭都在用同一套梗，因為那是最安全、最多人用的做法。等一下你們會發現，AI 給你的第一版也是這一套——它給的永遠是最常見的版本。今天要學的就是怎麼不停在第一版。」
+空白鍵可播放／暫停，→ 下一頁。` },
+
     { type:"cover", kicker:"動漫文化賞析 ・ 工作坊", title:"AI 是你的製作委員會，<br>你是導演", sub:"免費為主、付費為輔：把一個想法做成可以給人看的東西",
       notes:`開場 3 分鐘。
 上次大家寫了第一集，畫廊裡有 36 篇。今天教的是：怎麼把「任何你想做的東西」用免費工具做出來。第一集可以當起點，不強制。
@@ -13,13 +30,13 @@ window.DECK = {
     { type:"content", title:"今天怎麼進行", bullets:[
         "<b>手段地圖</b>　九種創作類型，每種「免費首選 → 付費升級」（40 分）",
         "<b>現場做一支</b>　從畫廊挑一篇，用免費工具做 30 秒 PV（60 分）",
-        "<b>規矩與期末</b>　標註、原創、創作卡、時程（20 分）",
+        "<b>規矩與期末</b>　標註、原創、期末形式（20 分）",
         "剩下的時間：放一部動畫，或你們直接開工"],
       notes:`流程一句話帶過。手機掃下一頁的 QR，手冊頁有所有工具連結和 prompt，可以邊聽邊試。` },
 
     { type:"qr", title:"工具手冊（手機開著）", url:"@handout", steps:[
         "所有工具連結、免費額度、示範 prompt",
-        "期末創作卡的欄位也在裡面",
+        "期末作品的說明也在裡面",
         "會持續更新，用同一個網址"],
       notes:`給 1 分鐘讓大家掃。今天講的每個工具手冊頁都有連結，不用抄。` },
 
@@ -27,7 +44,7 @@ window.DECK = {
         "AI 的第一版一定<b>平均</b>。它給的是「最多人會這樣做」的版本",
         "你的工作是<b>挑剔</b>：哪裡無聊、哪裡像別人、哪裡不是你",
         "流程比工具重要：<b>決定 → 生成 → 挑剔 → 再生成 → 組裝</b>",
-        "每一步都記下來：期末創作卡要寫「AI 做了什麼、你做了什麼」"],
+        "每一步都記下來：之後做任何作品都用得到，也方便你說明「AI 做了什麼、你做了什麼」"],
       aside:"今天示範時我會故意把失敗的版本留著，失敗的地方就是教學點。",
       notes:`這頁是全場的骨架。
 故事抽籤那天很多人直接把 AI 第一版交出來，分數就卡在 70 幾；分數高的那幾篇都看得出「改過」。今天每個工具都要示範「第一版 → 挑剔 → 第二版」。` },
@@ -37,7 +54,7 @@ window.DECK = {
         ["角色圖、主視覺、分鏡","Gemini（Nano Banana）、Microsoft Designer","Midjourney、NovelAI"],
         ["圖動起來","Kling、Hailuo、Luma、Pika 免費額度輪流用","Runway、Veo、Sora"],
         ["配音","VOICEVOX（免費、離線、日系聲線）","ElevenLabs"],
-        ["音樂、音效","DOVA-SYNDROME、効果音ラボ、Suno（只能分享連結）","Suno Pro、Udio"],
+        ["音樂、音效","OpenTracks（舊 DOVA）、効果音ラボ、Suno（只能分享連結）","Suno Pro、Udio"],
         ["剪輯合成","CapCut、DaVinci Resolve","Premiere"],
         ["Vtuber","VRoid Studio ＋ VSeeFace／VTube Studio","Live2D 外包"],
         ["漫畫、插畫","MediBang Paint、ibisPaint、Canva","Clip Studio"],
@@ -45,14 +62,14 @@ window.DECK = {
       notes:`這頁只是地圖，接下來一類一頁。
 提醒：免費額度是「每天幾次」的等級，所以要先想清楚再生成，不要用額度試手氣。` },
 
-    { type:"tool", title:"① 劇本、對白、世界觀", free:"Gemini／ChatGPT／Claude 免費版", paid:"各家 Pro（長上下文、更會改）",
+    { type:"tool", id:"hero_script", title:"① 劇本、對白、世界觀", free:"Gemini／ChatGPT／Claude 免費版", paid:"各家 Pro（長上下文、更會改）",
       tips:["先給它<b>角色設定表</b>（名字、年齡、缺什麼、口頭禪），再要對白，角色才會一致","要它一次給<b>三個版本</b>，你選，不要一個一個問","改稿的指令要具體：「第二幕太平，加一個讓主角失去東西的事件」"],
       prompt:`你是動畫編劇。角色設定表如下：【貼上】。
 請用三幕劇寫第一集 24 分鐘的分場大綱，每場 1–2 句，標出第一幕結尾的「不可回頭」和最後 30 秒。
 給我三個版本：A 正統、B 反轉開場、C 喜劇。繁體中文。`,
       notes:`你們已經會。補兩點：角色設定表是圖像和配音也要用的，寫一次到處用；三個版本是因為 AI 第一版永遠平均，比較才看得出好壞。` },
 
-    { type:"tool", title:"② 角色圖、主視覺、分鏡", free:"Gemini 生圖（Nano Banana 2，免費約 20 張／天）、Microsoft Designer（免費有每日加速次數）", paid:"Midjourney（風格最穩）、NovelAI（動漫特化、角色一致性好）",
+    { type:"tool", id:"images", title:"② 角色圖、主視覺、分鏡", free:"Gemini 生圖（Nano Banana 2，免費約 20 張／天）、Microsoft Designer（免費有每日加速次數）", paid:"Midjourney（風格最穩）、NovelAI（動漫特化、角色一致性好）",
       tips:["<b>一致性</b>靠「同一段角色描述＋同一種畫風描述」每次都貼，不靠運氣","先生<b>角色三視圖</b>，之後所有鏡頭都附這張圖當參考（圖＋文一起丟）","分鏡不用美：要 8 格就生 8 張「草圖風、黑白、構圖明確」的圖"],
       prompt:`日本電視動畫風格，賽璐珞上色，乾淨線條。
 角色：【設定表】。
@@ -61,50 +78,50 @@ window.DECK = {
       notes:`示範：同一個角色描述生兩張，看一致性；然後把第一張當參考圖再生第三張，一致性明顯變好。
 Gemini 免費每天約 20 張（Nano Banana 2），Pro 模型只有 2–3 張；叫大家先想好再生。` },
 
-    { type:"tool", title:"③ 讓圖動起來", free:"Kling、Hailuo（MiniMax）、Luma、Pika 各有少量免費額度，輪流用；都有浮水印", paid:"Runway、Veo（Google AI Pro）、Sora（ChatGPT Plus）",
+    { type:"tool", id:"video", title:"③ 讓圖動起來", free:"Kling、Hailuo（MiniMax）、Luma、Pika 各有少量免費額度，輪流用；都有浮水印", paid:"Runway、Veo（Google AI Pro）、Sora（ChatGPT Plus）",
       tips:["一次只動<b>一件事</b>：頭髮飄、鏡頭推、眼睛眨。一個鏡頭 3–5 秒","<b>圖生影片</b>（image-to-video）比文生影片穩十倍：先把圖做到滿意","30 秒 PV ＝ 6–8 個鏡頭 ＋ 字卡 ＋ 音樂，不是一段 30 秒的生成"],
       prompt:`（圖生影片）鏡頭緩慢推進，角色髮絲與衣角隨風微動，眼睛眨一次，背景光線緩慢變化。其餘保持不動。5 秒。`,
       notes:`額度核對（11/30）：Kling 免費約 66 點（有人拿到每天、有人每月，看自己帳號），一支 5 秒片 20–60 點；Luma 免費約 30 次／月、720p；Hailuo 每天有少量免費。所以「輪流用」是認真的建議。
 示範：拿第 ② 頁生的主視覺丟 Kling，等它跑的時候講下一頁。` },
 
-    { type:"tool", title:"④ 配音", free:"VOICEVOX（免費、離線、ずんだもん等日系聲線，可調語速音高）", paid:"ElevenLabs（免費 1 萬字元／月、無商用權；付費才有）",
+    { type:"tool", id:"voice", title:"④ 配音", free:"VOICEVOX（免費、離線、ずんだもん等日系聲線，可調語速音高）", paid:"ElevenLabs（免費 1 萬字元／月、無商用權；付費才有）",
       tips:["日文旁白一秒變番：中文劇本請 AI 翻成日文，丟 VOICEVOX","VOICEVOX 的聲線有<b>使用條款</b>，每個角色不同，放在創作卡裡註明","中文配音：ElevenLabs 多語模型或 Edge 瀏覽器內建朗讀（免費）"],
       prompt:`把下面這段主旨翻成自然的日文旁白，適合動畫預告片，一句 10 字以內、共 3 句，附假名：【貼上】`,
       notes:`VOICEVOX 是今天最划算的工具：完全免費、離線、聲音就是動畫的聲音。
 示範：主旨那句翻日文 → VOICEVOX 念 → 存 wav。30 秒內完成。` },
 
-    { type:"tool", title:"⑤ 音樂、音效", free:"DOVA-SYNDROME（日本免費 BGM 庫）、効果音ラボ（音效）、YouTube 音樂庫；Suno 免費 50 點／天但<b>不能下載</b>", paid:"Suno Pro（可下載、商用）、Udio",
+    { type:"tool", id:"music", title:"⑤ 音樂、音效", free:"OpenTracks（舊 DOVA-SYNDROME，日本免費 BGM 庫）、効果音ラボ（音效）、YouTube 音樂庫；Suno 免費 50 點／天但<b>不能下載</b>", paid:"Suno Pro（可下載、商用）、Udio",
       tips:["PV 用現成 BGM 庫最快：搜「切ない」「疾走感」「日常」就有動畫味","Suno 免費版只能分享連結，做影片要下載就得付費或改用 BGM 庫","音效比音樂更能撐氣氛：風、腳步、門、心跳，効果音ラボ全有"],
       prompt:`（Suno）J-pop anime opening, female vocal, upbeat, 150 BPM, bright synth and electric guitar, nostalgic chorus, Japanese lyrics about running toward the sky`,
       notes:`Suno 2026/9 起免費版取消下載，這點要講清楚，很多人以為免費能用。
-示範：DOVA-SYNDROME 搜一首 30 秒內能決定的，下載；効果音ラボ抓一個「風」。` },
+示範：OpenTracks（舊 DOVA-SYNDROME，2026/9 改名）搜一首 30 秒內能決定的，下載；効果音ラボ抓一個「風」。` },
 
-    { type:"tool", title:"⑥ 剪輯合成", free:"CapCut（手機／電腦，字卡、轉場、自動字幕）、DaVinci Resolve（專業級免費）", paid:"Premiere Pro",
+    { type:"tool", id:"edit", title:"⑥ 剪輯合成", free:"CapCut（手機／電腦，字卡、轉場、自動字幕）、DaVinci Resolve（專業級免費）", paid:"Premiere Pro",
       tips:["節奏公式：<b>字卡 2 秒 → 鏡頭 3 秒 → 字卡 2 秒</b>…最後一張字卡是標題","所有素材先丟進一個資料夾，命名 01_、02_，剪輯才不會亂","輸出 1080p、16:9、≤3 分鐘；手機直拍就用 9:16 別硬轉"],
       prompt:`（給 AI 要分鏡表）請把這段大綱做成 30 秒預告片分鏡：8 個鏡頭，每個標秒數、畫面描述（可直接拿去生圖）、字卡文字 10 字內。第 7 格是最強的一句，第 8 格是標題。`,
       notes:`示範就在這一頁完成：主視覺動畫 ＋ VOICEVOX 旁白 ＋ BGM ＋ 三張字卡 → 輸出。做出來的東西就算只有 20 秒也好，重點是流程跑通。` },
 
-    { type:"tool", title:"⑦ Vtuber", free:"VRoid Studio（做 3D 模，免費）＋ VSeeFace（3D 動，免費）／VTube Studio（Live2D 動，免費有浮水印）；OBS 錄影", paid:"Live2D 模型外包、Live2D Cubism Pro",
+    { type:"tool", id:"vtuber", title:"⑦ Vtuber", free:"VRoid Studio（做 3D 模，免費）＋ VSeeFace（3D 動，免費）／VTube Studio（Live2D 動，免費有浮水印）；OBS 錄影", paid:"Live2D 模型外包、Live2D Cubism Pro",
       tips:["一台筆電＋webcam 就能動；手機用 VTube Studio 也行","期末可以交「配信存檔 3 分鐘」：介紹你的角色、演一段台詞","角色設定表再次派上用場：V 的人設可以是你第一集的主角，也可以全新"],
       prompt:`我要做一個 Vtuber 角色，設定如下：【主角設定】。請給我：3 個名字候選、一句自我介紹（15 字）、開播固定台詞、VRoid 外觀描述（髮型、髮色、服裝、配件、配色）。`,
       notes:`上週阿銘講過 Vtuber，這頁只講工具。VRoid 做一個模 20 分鐘，VSeeFace 吃 VRM 檔直接動，OBS 錄下來就是存檔。` },
 
-    { type:"tool", title:"⑧ 漫畫、插畫、靜態作品", free:"MediBang Paint、ibisPaint（手機也能畫）、Canva 漫畫模板；AI 生底圖＋自己描線上色", paid:"Clip Studio Paint（有試用）",
+    { type:"tool", id:"comic", title:"⑧ 漫畫、插畫、靜態作品", free:"MediBang Paint、ibisPaint（手機也能畫）、Canva 漫畫模板；AI 生底圖＋自己描線上色", paid:"Clip Studio Paint（有試用）",
       tips:["<b>四格</b>是最划算的形式：四張圖、四句對白，就是一個完整的笑點或反轉","AI 生圖當<b>參考</b>，自己畫線稿，期末評分會把「自己做了什麼」算進去","靜態作品也要有「可觀賞形式」：排成 PDF 或一支翻頁影片"],
       prompt:`把我的故事濃縮成四格漫畫：每格一句畫面描述＋一句對白（15 字內），第四格要是反轉或鉤子。然後用同一個角色設定畫出四格，等寬、繁體中文對白。`,
       notes:`很多人想做漫畫但怕畫不好。給他們兩條路：全 AI（要在創作卡誠實寫），或 AI 參考＋自己描。後者分數會高，因為「原創性與個人聲音」那項看得出來。` },
 
-    { type:"tool", title:"⑨ 3D、遊戲、互動", free:"Meshy／Tripo（文字→3D，免費約 100 點／月＝3–5 個模型）、Blender、Godot、<b>Twine</b>（文字互動小說）、<b>Bitsy</b>（像素小遊戲）", paid:"Unity Muse、Rosebud AI",
+    { type:"tool", id:"game", title:"⑨ 3D、遊戲、互動", free:"Meshy／Tripo（文字→3D，免費約 100 點／月＝3–5 個模型）、Blender、Godot、<b>Twine</b>（文字互動小說）、<b>Bitsy</b>（像素小遊戲）", paid:"Unity Muse、Rosebud AI",
       tips:["期末做 <b>demo</b> 不做完整遊戲：一個房間、一個選擇、一個結局","Twine 不用寫程式：把你的第一集做成「選擇你的結局」，一小時能做完","網頁也是作品：請 Claude／Gemini 直接寫一頁互動 HTML，丟 Netlify Drop 就上線"],
       prompt:`把我的故事改成 Twine 互動小說：5 個段落、3 個選擇點、2 個結局。每段 80 字內，用 Twine 的 [[連結]] 語法輸出。`,
       notes:`Twine 和 Bitsy 是給「不會程式但想做互動」的人的，拿自己的第一集來做最快，也可以另起題目。Meshy 免費每月 100 點，一個模型 20 點，夠做一個主角。` },
 
-    { type:"flow", title:"現場做一支：30 秒 PV", steps:[
+    { type:"flow", id:"demo", title:"現場做一支：30 秒 PV", steps:[
         ["挑一個題目","示範用畫廊裡一篇；你做自己的，第一集或全新都行"],
         ["Gemini 生 3 張圖","主角三視圖 → 主視覺 → 一個關鍵場景"],
         ["Kling 動 2 張","圖生影片，一次只動一件事"],
         ["VOICEVOX 念主旨","中→日，一句"],
-        ["DOVA 抓 BGM、効果音ラボ抓音效",""],
+        ["OpenTracks 抓 BGM、効果音ラボ抓音效",""],
         ["CapCut 合成","字卡 2 秒／鏡頭 3 秒／標題收尾"]],
       notes:`60 分鐘。每一步都讓學生在手機上同步做自己的：可以用第一集，也可以用今天才想到的題目。
 Kling 排隊可能很久，先丟再講下一步。做壞的留著，講為什麼壞。` },
@@ -117,31 +134,20 @@ Kling 排隊可能很久，先丟再講下一步。做壞的留著，講為什�
       aside:"創作卡會問「AI 做了什麼、你做了什麼」。誠實填，這題不影響分數，但影響我怎麼看你的作品。",
       notes:`最後一條最重要。評分標準裡「原創性與個人聲音」看的是決定與挑剔，不是手工比例。` },
 
-    { type:"content", title:"期末：作品 ＋ 創作卡", bullets:[
+    { type:"content", title:"期末作品：形式不拘（細則 12/8 公布）", bullets:[
         "<b>形式不拘</b>：動畫、PV、漫畫、插畫集、Vtuber 配信存檔、遊戲 demo、互動小說、網頁、音樂……",
-        "<b>不是心得報告</b>：要有做出來的東西",
-        "<b>可觀賞</b>：影片連結、網頁、PDF、錄影；可觀賞部分 ≤ 3 分鐘",
-        "<b>創作卡</b>：作品名、形式、一句話、動機與課程連結、流程與工具、時數、原創聲明、最想被看的 30 秒",
-        "（選）<b>製作過程分享</b>：3 分鐘影片或 500 字，或上台 → 加分"],
-      notes:`創作卡是為了能客觀評：同一套 rubric（完成度 25／意圖與課程連結 20／技術工藝 20／原創與個人聲音 20／說明透明度 15）。分享另外加分。
-評完每個人會拿到分數和評語，和故事抽籤一樣；精選會整理到 Discord 和 otaru.pro。` },
+        "<b>不是心得報告</b>：要有做出來的東西，而且<b>可觀賞</b>（影片連結、網頁、PDF、錄影）",
+        "今天教的工具是給你用的，<b>不是指定作業</b>；用不用、用哪個，你決定",
+        "會請你附一張<b>創作卡</b>：你怎麼做的、AI 做了什麼、你做了什麼——這是為了公平評，不是為了抓人",
+        "願意分享怎麼做的（12/29 上台或上傳）→ 加分"],
+      notes:`強調兩件事：今天的工作坊不交東西；期末作品形式不拘、細則 12/8 才公布。創作卡只是說明「怎麼做的」，讓評分公平。
+評完每個人會拿到分數和評語，精選會整理到 Discord 和 otaru.pro。` },
 
-    { type:"agenda", title:"時程", rows:[
-        ["12/8","Zoy 遊戲美術演講；開場公布期末規則與繳交表單"],
-        ["12/15","停課（老師研討會）"],
-        ["12/22","期末考週：不上課。線上開放創作 Q&A；現場只放片，想看什麼來點"],
-        ["12/29","期末分享會（報名制，加分）：講你怎麼做的"],
-        ["1/5（一）23:59","正式繳交：作品 ＋ 創作卡（日期待老師確認）"]],
-      aside:"沒來分享會沒關係，期末有交就有分；上傳形式的分享另外加分。",
-      notes:`12/22 體諒大家考試：線上 Q&A 用 Discord 或表單，現場放片當 lounge。
-12/29 分享會報名制，上台講 5 分鐘怎麼做的，加分；不能來的可以上傳 3 分鐘影片或 500 字當分享，同樣加分。
-繳交日期老師確認後更新。` },
-
-    { type:"content", title:"現在就開始", bullets:[
+    { type:"content", title:"想現在就試的人", bullets:[
         "決定題目：你的第一集、或任何想做的東西（不限）",
         "決定形式：影片／靜態／配信／互動，選一個",
-        "今天離開教室前：<b>角色設定表</b>寫好、<b>主視覺</b>生出一張",
-        "下週帶著這兩樣來，Zoy 講完我們對一下"],
-      notes:`收尾。剩下時間讓大家開工，老師巡。有時間就放一部動畫當背景。` }
+        "先寫<b>角色設定表</b>，再生一張<b>主視覺</b>——這兩樣做好，之後每個工具都能接",
+        "沒有要交，純粹試。工具手冊會一直在，之後隨時回來看"],
+      notes:`收尾。不要求交東西。剩下時間讓想試的人開工，老師巡；有時間就放一部動畫當背景。` }
   ]
 };
