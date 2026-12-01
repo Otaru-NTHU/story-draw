@@ -45,6 +45,7 @@ input[type=range]{width:120px}
     <label>姿勢</label>
     <div class="row"><span>手臂</span><input type="range" id="kArm" min="0" max="80" step="1" value="68"><label style="margin:0;display:inline"><input type="checkbox" id="idle" checked> idle 微動</label></div>
     <div class="row"><label style="margin:0;display:inline"><input type="checkbox" id="hands"> 手臂追蹤（實驗：手要在畫面裡）</label></div>
+    <div class="row"><label style="margin:0;display:inline"><input type="checkbox" id="fingers"> 手指追蹤（實驗：手掌要夠大）</label></div>
     <label>背景</label>
     <div class="row"><button class="ghost" id="bgGreen">綠幕</button><button class="ghost" id="bgDark">深色</button><button class="ghost" id="bgWhite">白</button></div>
     <div class="st" id="st">等待模型…</div>
@@ -65,7 +66,7 @@ input[type=range]{width:120px}
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
-import { FilesetResolver, FaceLandmarker, PoseLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+import { FilesetResolver, FaceLandmarker, PoseLandmarker, HandLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
 
 const $=id=>document.getElementById(id), st=m=>$("st").textContent=m;
 /* ---------- three ---------- */
@@ -180,6 +181,41 @@ function applyPose(res){
   }
 }
 
+/* ---------- 手指追蹤（Hand Landmarker） ---------- */
+let hander=null;
+const FING={Thumb:[1,2,3,4],Index:[5,6,7,8],Middle:[9,10,11,12],Ring:[13,14,15,16],Little:[17,18,19,20]};
+const BONES={Thumb:["Metacarpal","Proximal","Distal"],Index:["Proximal","Intermediate","Distal"],Middle:["Proximal","Intermediate","Distal"],Ring:["Proximal","Intermediate","Distal"],Little:["Proximal","Intermediate","Distal"]};
+const curl={left:{},right:{}}; for(const sd of ["left","right"]) for(const f in FING) curl[sd][f]=[0,0,0];
+async function ensureHander(){
+  if(hander) return hander;
+  st("載入手部模型…");
+  fsCache=fsCache||await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+  hander=await HandLandmarker.createFromOptions(fsCache,{ baseOptions:{ modelAssetPath:"https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task", delegate:"GPU" }, runningMode:"VIDEO", numHands:2 });
+  st("追蹤中（含手指）。"); return hander;
+}
+$("fingers").addEventListener("change",async()=>{ if($("fingers").checked){ try{ await ensureHander(); }catch(e){ st("手部模型載入失敗："+e.message); $("fingers").checked=false; } } });
+const ang=(a,b,c)=>{ const u=new THREE.Vector3(b.x-a.x,b.y-a.y,b.z-a.z), v=new THREE.Vector3(c.x-b.x,c.y-b.y,c.z-b.z); return u.angleTo(v); };
+function applyHands(res){
+  const seen={left:false,right:false};
+  if(res&&res.worldLandmarks){ res.worldLandmarks.forEach((W,h)=>{
+    const lab=(res.handednesses||res.handedness)[h][0].categoryName; // MediaPipe 以鏡像假設標記：Left = 畫面左 = 使用者右手 = 模型左手
+    const side=lab==="Left"?"left":"right"; seen[side]=true;
+    for(const f in FING){ const [a,b,c,d]=FING[f]; const w=W[0];
+      const t=[ang(w,W[a],W[b]),ang(W[a],W[b],W[c]),ang(W[b],W[c],W[d])];
+      if(f==="Thumb") t[0]*=0.5;
+      for(let k=0;k<3;k++) curl[side][f][k]=lerp(curl[side][f][k],Math.min(1.6,t[k]),0.4);
+    } }); }
+  for(const side of ["left","right"]){ if(!seen[side]) for(const f in FING) for(let k=0;k<3;k++) curl[side][f][k]=lerp(curl[side][f][k],0,0.1); }
+  applyCurl();
+}
+function applyCurl(){
+  if(!vrm) return; const H=vrm.humanoid;
+  for(const side of ["left","right"]){ const sg=armSign[side];
+    for(const f in FING) BONES[f].forEach((bn,k)=>{ const b=H.getNormalizedBoneNode(side+f+bn); if(!b) return; const v=curl[side][f][k];
+      if(f==="Thumb"){ b.rotation.set(0,(side==="left"?-1:1)*v*0.8,0); } else b.rotation.set(0,0,sg*v); });
+  }
+}
+
 /* ---------- 對應到 VRM ---------- */
 const bs={}; // blendshape name -> score
 const lerp=(a,b,t)=>a+(b-a)*t; const sm={yaw:0,pitch:0,roll:0,blinkL:0,blinkR:0,mouth:0,browU:0,smile:0};
@@ -191,7 +227,7 @@ function applyFace(res){
   if(res.facialTransformationMatrixes&&res.facialTransformationMatrixes[0]){
     const m=new THREE.Matrix4().fromArray(res.facialTransformationMatrixes[0].data);
     const e=new THREE.Euler().setFromRotationMatrix(m,"YXZ");
-    sm.yaw=lerp(sm.yaw,-e.y*kH,0.35); sm.pitch=lerp(sm.pitch,e.x*kH,0.35); sm.roll=lerp(sm.roll,-e.z*kH,0.35);
+    sm.yaw=lerp(sm.yaw,e.y*kH,0.35); sm.pitch=lerp(sm.pitch,e.x*kH,0.35); sm.roll=lerp(sm.roll,-e.z*kH,0.35);
     const head=vrm.humanoid.getNormalizedBoneNode("head"), neck=vrm.humanoid.getNormalizedBoneNode("neck");
     if(head){ head.rotation.set(sm.pitch*0.7,sm.yaw*0.7,sm.roll*0.7); }
     if(neck){ neck.rotation.set(sm.pitch*0.3,sm.yaw*0.3,sm.roll*0.3); }
@@ -217,7 +253,9 @@ function loop(){
   requestAnimationFrame(loop);
   const dt=clock.getDelta();
   if(running&&landmarker&&video.readyState>=2){ const t=performance.now(); if(t!==lastT){ lastT=t; const res=landmarker.detectForVideo(video,t); applyFace(res);
-      if($("hands").checked&&poser&&(++frameN%2===0)){ try{ applyPose(poser.detectForVideo(video,t)); }catch(e){} } } }
+      frameN++;
+      if($("hands").checked&&poser&&(frameN%2===0)){ try{ applyPose(poser.detectForVideo(video,t)); }catch(e){} }
+      if($("fingers").checked&&hander&&(frameN%2===1)){ try{ applyHands(hander.detectForVideo(video,t)); }catch(e){} } } }
   idle(performance.now()/1000);
   if(vrm){ vrm.update(dt); }
   renderer.render(scene,camera);
