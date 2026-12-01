@@ -44,6 +44,7 @@ input[type=range]{width:120px}
     <div class="row"><span>頭</span><input type="range" id="kHead" min="0.3" max="2" step="0.1" value="1"><span>嘴</span><input type="range" id="kMouth" min="0.5" max="3" step="0.1" value="1.5"></div>
     <label>姿勢</label>
     <div class="row"><span>手臂</span><input type="range" id="kArm" min="0" max="80" step="1" value="68"><label style="margin:0;display:inline"><input type="checkbox" id="idle" checked> idle 微動</label></div>
+    <div class="row"><label style="margin:0;display:inline"><input type="checkbox" id="hands"> 手臂追蹤（實驗：手要在畫面裡）</label></div>
     <label>背景</label>
     <div class="row"><button class="ghost" id="bgGreen">綠幕</button><button class="ghost" id="bgDark">深色</button><button class="ghost" id="bgWhite">白</button></div>
     <div class="st" id="st">等待模型…</div>
@@ -64,7 +65,7 @@ input[type=range]{width:120px}
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
-import { FilesetResolver, FaceLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+import { FilesetResolver, FaceLandmarker, PoseLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
 
 const $=id=>document.getElementById(id), st=m=>$("st").textContent=m;
 /* ---------- three ---------- */
@@ -96,7 +97,7 @@ $("file").addEventListener("change",e=>{ const f=e.target.files[0]; if(f) loadVR
 $("sample").onclick=()=>loadVRM("https://cdn.jsdelivr.net/gh/pixiv/three-vrm@v2.1.3/packages/three-vrm/examples/models/VRM1_Constraint_Twist_Sample.vrm");
 
 /* ---------- 姿勢：放下手臂（自動判斷軸向）＋ idle ---------- */
-let armSign={left:-1,right:1}, armBase=0;
+let armSign={left:-1,right:1}, armBase=0, armTracked={left:false,right:false};
 function setArms(){
   if(!vrm) return;
   const H=vrm.humanoid, deg=+$("kArm").value*Math.PI/180; armBase=deg;
@@ -117,6 +118,7 @@ function idle(t){
   if(ch) ch.rotation.x=-0.02+0.03*b;
   if(hip) hip.position.y=(hip.userData.y0??(hip.userData.y0=hip.position.y))+0.004*Math.sin(t*0.7);
   for(const side of ["left","right"]){
+    if(armTracked[side]) continue;
     const up=H.getNormalizedBoneNode(side+"UpperArm"); if(!up) continue;
     up.rotation.z=armSign[side]*(armBase+0.03*Math.sin(t*0.9+(side==="left"?0:1.3)));
     up.rotation.x=0.04*Math.sin(t*0.6+(side==="left"?0.5:2));
@@ -145,6 +147,38 @@ $("stop").onclick=()=>{ running=false; const s=video.srcObject; if(s){ s.getTrac
 $("showcam").onclick=()=>{ video.classList.toggle("hide"); };
 $("min").onclick=()=>{ $("panel").classList.toggle("min"); $("min").textContent=$("panel").classList.contains("min")?"＋":"－"; };
 addEventListener("keydown",e=>{ if(e.key==="h"||e.key==="H"){ $("panel").style.display=$("panel").style.display==="none"?"":"none"; $("hint").style.display=$("panel").style.display; } });
+
+/* ---------- 手臂追蹤（Pose Landmarker，上半身） ---------- */
+let poser=null, poseBusy=false, frameN=0, fsCache=null;
+const armDir={left:{u:new THREE.Vector3(1,0,0),l:new THREE.Vector3(1,0,0)},right:{u:new THREE.Vector3(-1,0,0),l:new THREE.Vector3(-1,0,0)}};
+async function ensurePoser(){
+  if(poser) return poser;
+  st("載入姿勢模型…");
+  fsCache=fsCache||await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+  poser=await PoseLandmarker.createFromOptions(fsCache,{ baseOptions:{ modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task", delegate:"GPU" }, runningMode:"VIDEO", numPoses:1 });
+  st("追蹤中（含手臂）。"); return poser;
+}
+$("hands").addEventListener("change",async()=>{ if($("hands").checked){ try{ await ensurePoser(); }catch(e){ st("姿勢模型載入失敗："+e.message); $("hands").checked=false; } } else { armTracked.left=armTracked.right=false; } });
+const _q=new THREE.Quaternion(), _qp=new THREE.Quaternion(), _v=new THREE.Vector3();
+function applyPose(res){
+  const W=res.worldLandmarks&&res.worldLandmarks[0], L=res.landmarks&&res.landmarks[0]; if(!W||!vrm){ armTracked.left=armTracked.right=false; return; }
+  const H=vrm.humanoid;
+  const toV=i=>new THREE.Vector3(-W[i].x,-W[i].y,-W[i].z);  // 鏡像：使用者左 → 模型右
+  // MediaPipe 11/13/15 = 使用者左肩/肘/腕 → 模型 right；12/14/16 → 模型 left
+  const map={right:[11,13,15],left:[12,14,16]};
+  for(const side of ["left","right"]){
+    const [a,b,c]=map[side]; const vis=Math.min(L[a].visibility??1,L[b].visibility??1);
+    if(vis<0.5){ armTracked[side]=false; continue; }
+    armTracked[side]=true;
+    const rest=new THREE.Vector3(side==="left"?1:-1,0,0);
+    const du=toV(b).sub(toV(a)).normalize(), dl=toV(c).sub(toV(b)).normalize();
+    armDir[side].u.lerp(du,0.35).normalize(); armDir[side].l.lerp((L[c].visibility??1)>0.5?dl:armDir[side].u,0.35).normalize();
+    const up=H.getNormalizedBoneNode(side+"UpperArm"), lo=H.getNormalizedBoneNode(side+"LowerArm"); if(!up) continue;
+    vrm.scene.updateMatrixWorld(true);
+    up.parent.getWorldQuaternion(_qp); _q.setFromUnitVectors(rest,armDir[side].u); up.quaternion.copy(_qp.invert().multiply(_q));
+    if(lo){ up.updateMatrixWorld(true); up.getWorldQuaternion(_qp); _q.setFromUnitVectors(rest,armDir[side].l); lo.quaternion.copy(_qp.invert().multiply(_q)); }
+  }
+}
 
 /* ---------- 對應到 VRM ---------- */
 const bs={}; // blendshape name -> score
@@ -182,7 +216,8 @@ const clock=new THREE.Clock();
 function loop(){
   requestAnimationFrame(loop);
   const dt=clock.getDelta();
-  if(running&&landmarker&&video.readyState>=2){ const t=performance.now(); if(t!==lastT){ lastT=t; const res=landmarker.detectForVideo(video,t); applyFace(res); } }
+  if(running&&landmarker&&video.readyState>=2){ const t=performance.now(); if(t!==lastT){ lastT=t; const res=landmarker.detectForVideo(video,t); applyFace(res);
+      if($("hands").checked&&poser&&(++frameN%2===0)){ try{ applyPose(poser.detectForVideo(video,t)); }catch(e){} } } }
   idle(performance.now()/1000);
   if(vrm){ vrm.update(dt); }
   renderer.render(scene,camera);

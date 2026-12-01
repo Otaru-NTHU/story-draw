@@ -50,7 +50,7 @@ set("ih", g("mouthStretchLeft")+g("mouthStretchRight"));
 
 **換預設模型**：`$("sample").onclick` 那行的網址換成你的 .vrm（放在同一個資料夾就寫 `"mymodel.vrm"`，但用 file:// 開時 Chrome 不給讀本機檔，要用「選檔」或架個小伺服器：`python -m http.server`）。
 
-**加上半身／手**：MediaPipe 另外有 Pose Landmarker 和 Hand Landmarker，做法一樣（`FilesetResolver` → `PoseLandmarker.createFromOptions`），再把 33 個關節點算成骨骼角度。這段比較難，建議丟給 Claude／Gemini：把整個 `index.html` 貼上去，說「加上 MediaPipe Pose Landmarker 驅動 upperArm / lowerArm」。
+**手臂追蹤**：面板有「手臂追蹤（實驗）」開關，用 Pose Landmarker 的 worldLandmarks（肩 11/12、肘 13/14、腕 15/16）算出上臂與前臂方向，再用 `Quaternion.setFromUnitVectors` 轉成骨骼旋轉（見 `applyPose()`）。限制：手要在畫面裡，肘出畫面就會回到 idle；每 2 幀跑一次省效能。想加手指：再加 Hand Landmarker，做法一樣，21 個點對到 VRM 的手指骨（`leftIndexProximal` 等）——建議丟給 Claude／Gemini：把整個 `index.html` 貼上去，說「加上 MediaPipe Hand Landmarker 驅動手指骨」。
 
 **背景換成圖或影片**：`scene.background = new THREE.TextureLoader().load("bg.jpg")`。
 
