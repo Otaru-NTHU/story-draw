@@ -100,8 +100,8 @@ let i0=0; try{ i0=parseInt(localStorage.getItem("workshopdeck-i")||"0",10)||0; }
     firebase.initializeApp(window.FIREBASE_CONFIG);
     const db=firebase.firestore(), col=db.collection("live").doc(window.LIVE_ID).collection("msgs"), box=document.getElementById("dms");
     const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-    col.where("kind","==","dm").orderBy("t","desc").limit(40).onSnapshot(snap=>{
-      box.innerHTML=snap.docs.map(d=>{ const m=d.data(); const t=m.t?m.t.toDate():null; const hh=t?t.toTimeString().slice(0,5):"";
+    col.orderBy("t","desc").limit(120).onSnapshot(snap=>{
+      box.innerHTML=snap.docs.filter(d=>d.data().kind==="dm").slice(0,40).map(d=>{ const m=d.data(); const t=m.t?m.t.toDate():null; const hh=t?t.toTimeString().slice(0,5):"";
         return `<div class="m">${m.nick?`<b>${esc(m.nick)}</b>`:""}${esc(m.text)}<small>${hh}</small></div>`; }).join("")||'<div class="m" style="color:var(--muted)">還沒有彈幕</div>';
     },e=>{ box.innerHTML='<div class="m" style="color:var(--muted)">讀不到（'+esc(e.message)+'）</div>'; });
     document.getElementById("dmclear").onclick=async()=>{
