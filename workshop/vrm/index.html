@@ -163,7 +163,7 @@ const _q=new THREE.Quaternion(), _qp=new THREE.Quaternion(), _v=new THREE.Vector
 function applyPose(res){
   const W=res.worldLandmarks&&res.worldLandmarks[0], L=res.landmarks&&res.landmarks[0]; if(!W||!vrm){ armTracked.left=armTracked.right=false; return; }
   const H=vrm.humanoid;
-  const toV=i=>new THREE.Vector3(W[i].x,-W[i].y,W[i].z);  // 方向：x 左右、y 上下、z 前後（鏡像由左右手對調完成）
+  const toV=i=>new THREE.Vector3(W[i].x,W[i].y,W[i].z);  // 方向：x 左右、y 上下、z 前後（鏡像由左右手對調完成）
   // MediaPipe 11/13/15 = 使用者左肩/肘/腕 → 模型 right；12/14/16 → 模型 left
   const map={right:[11,13,15],left:[12,14,16]};
   for(const side of ["left","right"]){
