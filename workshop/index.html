@@ -51,7 +51,6 @@ table.map td:nth-child(3){color:var(--muted)}
 .vid h2{margin-bottom:1.5vmin}
 .foot{position:absolute;left:7vmin;right:7vmin;bottom:3vmin;display:flex;justify-content:space-between;font-size:1.9vmin;color:var(--muted)}
 .bar{position:fixed;left:0;bottom:0;height:.6vmin;background:var(--accent);transition:width .3s}
-</style>
 #live{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
 #live.off{display:none}
 .dm{position:absolute;left:100vw;white-space:nowrap;font-size:3.4vmin;font-weight:700;color:#fff;text-shadow:0 0 .6vmin #000,0 0 1.6vmin rgba(0,0,0,.9);animation:dm 9s linear forwards}
@@ -59,6 +58,7 @@ table.map td:nth-child(3){color:var(--muted)}
 @keyframes dm{to{transform:translateX(calc(-100vw - 100%))}}
 .em{position:absolute;bottom:-10vmin;font-size:7vmin;animation:em 2.8s ease-out forwards;filter:drop-shadow(0 0 1vmin rgba(0,0,0,.6))}
 @keyframes em{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1;transform:translateY(-12vmin) scale(1.1)}100%{transform:translateY(-70vmin) scale(1.4);opacity:0}}
+</style>
 </head>
 <body>
 <div class="stage" id="stage"></div>
